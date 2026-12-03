@@ -1,81 +1,161 @@
-<!DOCTYPE html>
-<html lang="fil">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SenYAS</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* ---------- Colors ---------- */
+:root {
+  --teal:   #00999E;
+  --red:    #D92B2B;
+  --orange: #E65C00;
+  --blue:   #4A6FA5;
 
-  <!-- The 4:3 stage. The background image is set on .stage in style.css.
-       Everything inside is positioned in % of the stage, so the menu always
-       lines up with the background at any screen size. -->
-  <main class="stage">
+  /* Stage width: as wide as the screen, but never taller than 4:3 allows */
+  --w: min(100vw, 133.333vh);
+  --u: calc(var(--w) / 100);   /* 1u = 1% of the stage width, used for sizes */
+}
+@supports (height: 100dvh) {
+  :root { --w: min(100vw, 133.333dvh); }  /* better on phones with a URL bar */
+}
 
-    <!-- Teal card (decorative box) -->
-    <div class="card"></div>
+* { box-sizing: border-box; }
 
-    <!-- =================================================================
-         LOGO BANNER IMAGE GOES HERE
-         Save your logo as assets/logo.png (transparent PNG/WebP).
-         A dashed placeholder shows until the file exists.
-         ================================================================= -->
-    <h1 class="logo slot" data-label="LOGO HERE">
-      <img src="assets/logo.png" alt="SenYAS"
-           onerror="this.parentNode.classList.add('missing');this.remove()">
-    </h1>
+html, body { height: 100%; margin: 0; }
 
-    <!-- Main buttons -->
-    <nav class="menu">
-      <button class="btn btn-red" id="btn-play">PLAY</button>
-      <button class="btn btn-red" id="btn-settings">SETTINGS</button>
-      <button class="btn btn-red" id="btn-exit">EXIT</button>
-    </nav>
+/* Fills the empty space beside the stage. Same red as the sky in the image,
+   so the edges blend in. */
+body {
+  display: grid;
+  place-items: center;
+  background-color: #ff3b30;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 800;
+  color: #fff;
+  overflow: hidden;
+}
 
-    <!-- Audio buttons (left edge of the card) -->
-    <div class="audio">
+/* =========================================================================
+   BACKGROUND IMAGE GOES HERE
+   Change the file name/path in the url() below if you rename or move it
+   (for example "assets/bg.jpg"). The stage is 4:3 like the image, so
+   100% 100% fits it exactly with no cropping and no bars.
+   ========================================================================= */
+.stage {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 3 / 4);
+  background-image: url("WHOLE_BACKGROUND_DESIGN.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
 
-      <!-- AUDIO ON ICON GOES HERE: assets/music-on.png -->
-      <button class="btn btn-orange" id="btn-music-on" aria-label="Music on" aria-pressed="true">
-        <span class="slot" data-label="ON">
-          <img src="assets/music-on.png" alt=""
-               onerror="this.parentNode.classList.add('missing');this.remove()">
-        </span>
-      </button>
+/* ---------- Teal card ---------- */
+.card {
+  position: absolute;
+  left: 22.6%;  top: 24.1%;
+  width: 55.1%; height: 55.9%;
+  background: var(--teal);
+  border-radius: calc(var(--u) * 3.2);
+}
 
-      <!-- AUDIO OFF (muted) ICON GOES HERE: assets/music-off.png -->
-      <button class="btn btn-orange" id="btn-music-off" aria-label="Music off" aria-pressed="false">
-        <span class="slot" data-label="OFF">
-          <img src="assets/music-off.png" alt=""
-               onerror="this.parentNode.classList.add('missing');this.remove()">
-        </span>
-      </button>
+/* ---------- Image slots (logo + audio icons) ---------- */
+.slot { display: block; margin: 0; }
+.slot img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
-    </div>
+/* Dashed placeholder, shown only while an image file is missing */
+.slot.missing {
+  display: grid;
+  place-items: center;
+  outline: calc(var(--u) * .3) dashed rgba(255, 255, 255, .85);
+  outline-offset: calc(var(--u) * -.3);
+  border-radius: calc(var(--u) * 1.4);
+}
+.slot.missing::after {
+  content: attr(data-label);
+  font-size: calc(var(--u) * 1.4);
+  letter-spacing: .05em;
+}
 
-    <!-- Help button (bottom-right of the card) -->
-    <button class="btn btn-blue" id="btn-help" aria-label="Help">?</button>
+/* ---------- Logo banner (overlaps the top of the card) ---------- */
+.logo {
+  position: absolute;
+  left: 25.1%;  top: 14.2%;
+  width: 47.9%; height: 25.3%;
+}
 
-  </main>
+/* ---------- Buttons: shared look ---------- */
+.btn {
+  font: inherit;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease, filter .15s ease, border-bottom-width .08s ease;
+}
+.btn:hover  { transform: scale(1.04); filter: brightness(1.12); }
+.btn:active {
+  transform: translateY(4px) scale(.98);
+  filter: brightness(.95);
+  border-bottom-width: calc(var(--u) * .25);   /* the 3D edge squashes when pressed */
+}
+.btn:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
 
-  <script>
-    // Page links - change to match your real files
-    document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
-    document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
-    document.getElementById('btn-exit').onclick     = function () { window.close(); };
-    document.getElementById('btn-help').onclick     = function () { location.href = 'help.html'; };
+/* ---------- Red pill buttons ---------- */
+.menu {
+  position: absolute;
+  left: 30.3%;  top: 39.6%;
+  width: 39.7%; height: 35.3%;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: calc(var(--u) * 1.2);
+}
+.btn-red {
+  font-size: calc(var(--u) * 4.2);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  background: var(--red);
+  border-bottom: calc(var(--u) * .7) solid #9C1A1A;
+  border-radius: 999px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+}
 
-    // Audio toggle (add your own music playback here later)
-    var on = document.getElementById('btn-music-on');
-    var off = document.getElementById('btn-music-off');
-    function setMusic(v) {
-      on.setAttribute('aria-pressed', v);
-      off.setAttribute('aria-pressed', !v);
-      // TODO: play or pause your background music here
-    }
-    on.onclick  = function () { setMusic(true); };
-    off.onclick = function () { setMusic(false); };
-  </script>
-</body>
-</html>
+/* ---------- Orange audio buttons (left edge of the card) ---------- */
+.audio {
+  position: absolute;
+  left: 18.7%;  top: 45.9%;
+  width: calc(var(--u) * 7.8);
+  display: grid;
+  gap: calc(var(--u) * 1.5);
+}
+.btn-orange {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: calc(var(--u) * .9);
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  border-bottom: calc(var(--u) * .6) solid #A84300;
+  border-radius: calc(var(--u) * 1.8);
+  box-shadow: 0 0 0 calc(var(--u) * .7) var(--teal);   /* teal frame that blends into the card */
+}
+.btn-orange .slot { width: 100%; height: 100%; }
+
+/* the active audio button stays bright, the other is dimmed */
+.btn-orange[aria-pressed="false"] { filter: saturate(.75) brightness(.92); }
+.btn-orange[aria-pressed="false"]:hover { filter: brightness(1.1); }
+
+/* ---------- Blue help button (bottom-right of the card) ---------- */
+.btn-blue {
+  position: absolute;
+  left: 73.9%;  top: 65.1%;
+  width: calc(var(--u) * 7.8);
+  height: calc(var(--u) * 7.8);
+  font-size: calc(var(--u) * 4.4);
+  line-height: 1;
+  background: var(--blue);
+  border-bottom: calc(var(--u) * .6) solid #2F4D7C;
+  border-radius: calc(var(--u) * 1.8);
+  box-shadow: 0 0 0 calc(var(--u) * .7) var(--teal);
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
