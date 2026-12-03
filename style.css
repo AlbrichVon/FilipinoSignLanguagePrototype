@@ -71,10 +71,14 @@ body {
 }
 
 /* ---------- Logo banner (overlaps the top of the card) ---------- */
+/* ---------- Logo banner (overlaps the top of the card) ---------- */
 .logo {
   position: absolute;
-  left: 25.1%;  top: 14.2%;
-  width: 47.9%; height: 25.3%;
+  left: 10%;
+  top: 7%;
+  width: 80%;
+  height: 55%;
+  pointer-events: none;
 }
 
 /* ---------- Buttons: shared look ---------- */
