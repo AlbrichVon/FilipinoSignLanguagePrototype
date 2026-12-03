@@ -44,7 +44,7 @@ body {
   background: var(--teal);
   border-radius: 28px;
 }
-
+<!--
 /* ---------- Image slots (logo + audio icons) ---------- */
 .slot { display: block; }
 .slot img { display: block; width: 100%; height: auto; pointer-events: none; }
@@ -61,8 +61,8 @@ body {
   content: attr(data-label);
   font-size: 13px;
   letter-spacing: .05em;
-}
-
+} 
+-->
 /* ---------- Logo banner ---------- */
 .logo {
   width: 118%;
