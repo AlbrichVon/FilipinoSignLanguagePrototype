@@ -36,11 +36,10 @@ body {
    100% 100% fits it exactly with no cropping and no bars.
    ========================================================================= */
 .stage {
-  position: relative;
-  width: var(--w);
-  height: calc(var(--w) * 3 / 4);
-  background-image: url("WHOLE_BACKGROUND_DESIGN.png");
-  background-size: 100% 100%;
+  background-color: #ff3b30; /* shows while the image loads */
+  background-image: url("WHOLE_BACKGROUND_DESIGN.png"); /* change FSL_stuff to assets if you renamed the folder */
+  background-size: cover;
+  background-position: center bottom;
   background-repeat: no-repeat;
 }
 
