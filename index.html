@@ -1,11 +1,85 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="fil">
 <head>
-  <meta Charset="UTP-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prototype Testing</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenYAS</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <H1> Hello World</H1>
+  <!-- =====================================================================
+       BACKGROUND IMAGE  ->  set it in style.css (look for the comment
+       "BACKGROUND IMAGE GOES HERE" on the body rule). The page is blank /
+       transparent until you add it.
+       ===================================================================== -->
+
+  <main class="stage">
+
+    <!-- Teal card -->
+    <section class="card" aria-label="Main menu">
+
+      <!-- =================================================================
+           LOGO BANNER IMAGE GOES HERE
+           Save your logo as assets/logo.png (transparent PNG/WebP).
+           It overlaps the top edge of the card. Until the file exists, a
+           dashed placeholder box is shown.
+           ================================================================= -->
+      <h1 class="logo slot" data-label="LOGO HERE">
+        <img src="assets/logo.png" alt="SenYAS"
+             onerror="this.parentNode.classList.add('missing');this.remove()">
+      </h1>
+
+      <!-- Main buttons (text stays in HTML) -->
+      <nav class="menu">
+        <button class="btn btn-red" id="btn-play">PLAY</button>
+        <button class="btn btn-red" id="btn-settings">SETTINGS</button>
+        <button class="btn btn-red" id="btn-exit">EXIT</button>
+      </nav>
+
+      <!-- Audio buttons, overlapping the card's left edge -->
+      <div class="audio">
+
+        <!-- AUDIO ON ICON GOES HERE: assets/music-on.png -->
+        <button class="btn btn-orange" id="btn-music-on" aria-label="Music on" aria-pressed="true">
+          <span class="slot" data-label="ON">
+            <img src="assets/music-on.png" alt=""
+                 onerror="this.parentNode.classList.add('missing');this.remove()">
+          </span>
+        </button>
+
+        <!-- AUDIO OFF (muted) ICON GOES HERE: assets/music-off.png -->
+        <button class="btn btn-orange" id="btn-music-off" aria-label="Music off" aria-pressed="false">
+          <span class="slot" data-label="OFF">
+            <img src="assets/music-off.png" alt=""
+                 onerror="this.parentNode.classList.add('missing');this.remove()">
+          </span>
+        </button>
+
+      </div>
+
+      <!-- Help button, overlapping the bottom-right corner -->
+      <button class="btn btn-blue" id="btn-help" aria-label="Help">?</button>
+
+    </section>
+  </main>
+
+  <script>
+    // Page links - change to match your real files
+    document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
+    document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
+    document.getElementById('btn-exit').onclick     = function () { window.close(); };
+    document.getElementById('btn-help').onclick     = function () { location.href = 'help.html'; };
+
+    // Audio toggle (add your own <audio> / Audio() playback here later)
+    var on = document.getElementById('btn-music-on');
+    var off = document.getElementById('btn-music-off');
+    function setMusic(v) {
+      on.setAttribute('aria-pressed', v);
+      off.setAttribute('aria-pressed', !v);
+      // TODO: play or pause your background music here
+    }
+    on.onclick  = function () { setMusic(true); };
+    off.onclick = function () { setMusic(false); };
+  </script>
 </body>
 </html>
