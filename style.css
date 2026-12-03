@@ -14,18 +14,15 @@
 
 html, body { height: 100%; margin: 0; }
 
-/* =========================================================================
-   BACKGROUND IMAGE GOES HERE
-   1. Save your image as assets/bg.jpg (or .webp). Keep it small (~150 KB or
-      less) so it fits in the ESP32 flash.
-   2. Uncomment the three lines below.
-   Until then the page stays transparent / blank.
-   ========================================================================= */
 body {
-  background: transparent;
-  /* background-image: url("assets/bg.jpg"); */
-  /* background-size: cover; */
-  /* background-position: center bottom; */
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: #ff3b30; /* shows while the image loads */
+  background-image: url("FSL_stuff/WHOLE_BACKGROUND_DESIGN.png"); /* change FSL_stuff to assets if you renamed the folder */
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
 
   font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   font-weight: 800;
