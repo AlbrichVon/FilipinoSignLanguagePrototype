@@ -7,60 +7,56 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- =====================================================================
-       BACKGROUND IMAGE  ->  set it in style.css (look for the comment
-       "BACKGROUND IMAGE GOES HERE" on the body rule). The page is blank /
-       transparent until you add it.
-       ===================================================================== -->
 
+  <!-- The 4:3 stage. The background image is set on .stage in style.css.
+       Everything inside is positioned in % of the stage, so the menu always
+       lines up with the background at any screen size. -->
   <main class="stage">
 
-    <!-- Teal card -->
-    <section class="card" aria-label="Main menu">
+    <!-- Teal card (decorative box) -->
+    <div class="card"></div>
 
-      <!-- =================================================================
-           LOGO BANNER IMAGE GOES HERE
-           Save your logo as assets/logo.png (transparent PNG/WebP).
-           It overlaps the top edge of the card. Until the file exists, a
-           dashed placeholder box is shown.
-           ================================================================= -->
-      <h1 class="logo slot" data-label="LOGO HERE">
-        <img src="assets/logo.png" alt="SenYAS"
-             onerror="this.parentNode.classList.add('missing');this.remove()">
-      </h1>
+    <!-- =================================================================
+         LOGO BANNER IMAGE GOES HERE
+         Save your logo as assets/logo.png (transparent PNG/WebP).
+         A dashed placeholder shows until the file exists.
+         ================================================================= -->
+    <h1 class="logo slot" data-label="LOGO HERE">
+      <img src="assets/logo.png" alt="SenYAS"
+           onerror="this.parentNode.classList.add('missing');this.remove()">
+    </h1>
 
-      <!-- Main buttons (text stays in HTML) -->
-      <nav class="menu">
-        <button class="btn btn-red" id="btn-play">PLAY</button>
-        <button class="btn btn-red" id="btn-settings">SETTINGS</button>
-        <button class="btn btn-red" id="btn-exit">EXIT</button>
-      </nav>
+    <!-- Main buttons -->
+    <nav class="menu">
+      <button class="btn btn-red" id="btn-play">PLAY</button>
+      <button class="btn btn-red" id="btn-settings">SETTINGS</button>
+      <button class="btn btn-red" id="btn-exit">EXIT</button>
+    </nav>
 
-      <!-- Audio buttons, overlapping the card's left edge -->
-      <div class="audio">
+    <!-- Audio buttons (left edge of the card) -->
+    <div class="audio">
 
-        <!-- AUDIO ON ICON GOES HERE: assets/music-on.png -->
-        <button class="btn btn-orange" id="btn-music-on" aria-label="Music on" aria-pressed="true">
-          <span class="slot" data-label="ON">
-            <img src="assets/music-on.png" alt=""
-                 onerror="this.parentNode.classList.add('missing');this.remove()">
-          </span>
-        </button>
+      <!-- AUDIO ON ICON GOES HERE: assets/music-on.png -->
+      <button class="btn btn-orange" id="btn-music-on" aria-label="Music on" aria-pressed="true">
+        <span class="slot" data-label="ON">
+          <img src="assets/music-on.png" alt=""
+               onerror="this.parentNode.classList.add('missing');this.remove()">
+        </span>
+      </button>
 
-        <!-- AUDIO OFF (muted) ICON GOES HERE: assets/music-off.png -->
-        <button class="btn btn-orange" id="btn-music-off" aria-label="Music off" aria-pressed="false">
-          <span class="slot" data-label="OFF">
-            <img src="assets/music-off.png" alt=""
-                 onerror="this.parentNode.classList.add('missing');this.remove()">
-          </span>
-        </button>
+      <!-- AUDIO OFF (muted) ICON GOES HERE: assets/music-off.png -->
+      <button class="btn btn-orange" id="btn-music-off" aria-label="Music off" aria-pressed="false">
+        <span class="slot" data-label="OFF">
+          <img src="assets/music-off.png" alt=""
+               onerror="this.parentNode.classList.add('missing');this.remove()">
+        </span>
+      </button>
 
-      </div>
+    </div>
 
-      <!-- Help button, overlapping the bottom-right corner -->
-      <button class="btn btn-blue" id="btn-help" aria-label="Help">?</button>
+    <!-- Help button (bottom-right of the card) -->
+    <button class="btn btn-blue" id="btn-help" aria-label="Help">?</button>
 
-    </section>
   </main>
 
   <script>
@@ -70,7 +66,7 @@
     document.getElementById('btn-exit').onclick     = function () { window.close(); };
     document.getElementById('btn-help').onclick     = function () { location.href = 'help.html'; };
 
-    // Audio toggle (add your own <audio> / Audio() playback here later)
+    // Audio toggle (add your own music playback here later)
     var on = document.getElementById('btn-music-on');
     var off = document.getElementById('btn-music-off');
     function setMusic(v) {
