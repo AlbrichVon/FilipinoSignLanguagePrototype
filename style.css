@@ -18,9 +18,9 @@ body {
   min-height: 100vh;
   margin: 0;
 
-  background-color: #ff3b30; /* shows while the image loads */
+  background-color: #ff3b30; /* shows while the image loads, and fills any empty bars */
   background-image: url("WHOLE_BACKGROUND_DESIGN.png"); /* change FSL_stuff to assets if you renamed the folder */
-  background-size: cover;
+  background-size: contain;   /* shows the whole image, nothing cropped */
   background-position: center bottom;
   background-repeat: no-repeat;
 
