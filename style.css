@@ -28,7 +28,7 @@ body {
   color: #fff;
   overflow: hidden;
   background-color: #ff3b30; /* shows while the image loads */
-  background-image: url("assets/images/WHOLE_BACKGROUND_DESIGN.png");
+  background-image: url("assets\\images\\WHOLE_BACKGROUND_DESIGN.png");
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -292,7 +292,7 @@ body {
 
 .play-backdrop {
   background-color: #1a0808;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("assets/images/WHOLE_BACKGROUND_DESIGN.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("assets\\images\\WHOLE_BACKGROUND_DESIGN.png");
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
