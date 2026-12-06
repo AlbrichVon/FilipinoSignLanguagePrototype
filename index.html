@@ -79,7 +79,7 @@
 
   <script>
     // Page links - change to match your real files
-    document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
+    // document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
     document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
     document.getElementById('btn-exit').onclick     = function () { window.close(); };
     // document.getElementById('btn-help').onclick     = function () { location.href = 'help.html'; };
@@ -123,6 +123,26 @@
         aboutModal.setAttribute('aria-hidden', 'true');
       }
     });
+
+    // Play Modal (PLAY button)
+    var playBtn   = document.getElementById('btn-play');
+    var playModal = document.getElementById('playModal');
+    var closePlay = document.getElementById('closePlay');
+
+    playBtn.onclick = function () {
+      playModal.classList.add('open');
+      playModal.setAttribute('aria-hidden', 'false');
+    };
+
+    closePlay.onclick = function () {
+      playModal.classList.remove('open');
+      playModal.setAttribute('aria-hidden', 'true');
+    };
+
+    // Mode selections (change filenames to match your game pages)
+    document.getElementById('btn-single').onclick = function () { location.href = 'single-player.html'; };
+    document.getElementById('btn-multi').onclick  = function () { location.href = 'multiplayer.html'; };
+
 
   </script>
 </body>
