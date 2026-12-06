@@ -1,3 +1,18 @@
+body {
+  display: grid;
+  place-items: center;
+  background-color: #ff3b30;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 800;
+  color: #fff;
+  overflow: hidden;
+  background-color: #ff3b30; /* shows while the image loads */
+  background-image: url("assets\\images\\WHOLE_BACKGROUND_DESIGN.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+
+
 
 .mode-content {
   position: absolute;
