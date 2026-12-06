@@ -78,6 +78,29 @@
     </div>
   </div>
 
+      <!-- Play Modal (Hidden until PLAY button is clicked) -->
+    <div id="playModal" class="play-backdrop" aria-hidden="true">
+      <button id="closePlay" class="btn btn-back" aria-label="Back to Home">◀ BACK</button>
+
+      <div class="card_play">
+        <!-- Overlapping SenYAS logo -->
+        <figure class="slot play-logo">
+          <img src="assets\\images\\LOGO_DESIGN.png" alt="SenYAS Logo">
+        </figure>
+
+        <!-- Red pill buttons with your cropped text PNGs inside -->
+        <div class="play-menu">
+          <button class="btn btn-red mode-pill" id="btn-single" aria-label="Single Player">
+            <img src="assets\\images\\single-player.png" alt="Single Player">
+          </button>
+
+          <button class="btn btn-red mode-pill" id="btn-multi" aria-label="Multiplayer">
+            <img src="assets\\images\\multiplayer.png" alt="Multiplayer">
+          </button>
+        </div>
+      </div>
+    </div>
+
   <script>
     // Page links - change to match your real files
     // document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
