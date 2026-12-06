@@ -283,3 +283,119 @@ body {
   object-fit: contain;
   pointer-events: none;
 }
+
+
+/* =========================================================================
+   PLAY SCREEN OVERLAY (Triggered by PLAY button)
+   Covers the front menu with a clean, dimmed school background.
+   ========================================================================= */
+
+.play-backdrop {
+    background-color: #1a0808;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                    url("assets/images/WHOLE_BACKGROUND_DESIGN.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease 0.2s;
+  z-index: 100;
+}
+
+.play-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- Teal card inside Play Modal ---------- */
+.card_play {
+  position: relative;
+  width: calc(var(--u) * 53);
+  height: calc(var(--u) * 39);
+  background: var(--teal);
+  border-radius: calc(var(--u) * 3.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+/* Relaxed, smooth pop-out before shrinking away when BACK is clicked */
+  opacity: 0;
+  transform: scale(0.65) translateY(calc(var(--u) * 2));
+  transition: transform 0.34s cubic-bezier(0.36, -0.45, 0.65, 1),
+              opacity 0.25s ease 0.2s;
+}
+
+.play-backdrop.open .card_play {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  /* Bouncy spring pop only when opening */
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.2s ease;
+}
+
+/* ---------- Overlapping SenYAS logo on Play Modal ---------- */
+.play-logo {
+  position: absolute;
+  left: 0%;
+  top: -47%;
+  width: 100%;
+  height: 90%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Container for the 2 red pill buttons ---------- */
+.play-menu {
+  position: absolute;
+  left: 16%;
+  top: 34%;
+  width: 68%;
+  height: 54%;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: calc(var(--u) * 1.8);
+}
+
+/* ---------- Red pill button holding your cropped text image ---------- */
+.mode-pill {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4);
+  overflow: hidden;
+}
+
+.mode-pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ---------- Bottom-left BACK button on Play Modal ---------- */
+.btn-back {
+  position: fixed;
+  bottom: calc(var(--u) * 3);
+  left: calc(var(--u) * 3);
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4);
+  background: var(--orange);
+  border-bottom: calc(var(--u) * .6) solid #A84300;
+  border-radius: 999px;
+  font-size: calc(var(--u) * 2.2);
+  letter-spacing: .03em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+  z-index: 105;
+
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 1.5));
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.15s ease;
+}
+
+.play-backdrop.open .btn-back {
+  opacity: 1;
+  transform: translateY(0);
+}
