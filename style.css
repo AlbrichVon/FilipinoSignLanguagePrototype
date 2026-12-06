@@ -34,7 +34,7 @@ body {
   background-repeat: no-repeat;
 
 
-  cursor: URL("assets/images/cursor.png") 0 0, auto;
+  cursor: url("assets/images/cursor.png") 0 0, auto;
 }
 
 /* =========================================================================
@@ -90,7 +90,6 @@ body {
   font: inherit;
   color: #fff;
   border: 0;
-  cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform .15s ease, filter .15s ease, border-bottom-width .08s ease;
