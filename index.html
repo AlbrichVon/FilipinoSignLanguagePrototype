@@ -80,23 +80,6 @@
     </div>
 
   <script>
-    // Page links - change to match your real files
-    // document.getElementById('btn-play').onclick     = function () { location.href = 'lessons.html'; };
-    document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
-    document.getElementById('btn-exit').onclick     = function () { window.close(); };
-    // document.getElementById('btn-help').onclick     = function () { location.href = 'help.html'; };
-
-    // Audio toggle (add your own music playback here later)
-    var on = document.getElementById('btn-music-on');
-    var off = document.getElementById('btn-music-off');
-    function setMusic(v) {
-      on.setAttribute('aria-pressed', v);
-      off.setAttribute('aria-pressed', !v);
-      // TODO: play or pause your background music here
-    }
-    on.onclick  = function () { setMusic(true); };
-    off.onclick = function () { setMusic(false); };
-
         // About Modal (? button)
     var helpBtn    = document.getElementById('btn-help');
     var aboutModal = document.getElementById('aboutModal');
