@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenYAS - Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="icon" type="image/png" href="assets/images/LOGO_DESIGN.png">
+</head>
+<body>
+
+  <!-- Same background as every page: it comes from the body rule in style.css -->
+  <main class="stage">
+
+    <div class="card">
+      <figure class="slot logo">
+        <img src="assets/images/LOGO_DESIGN.png" alt="SenYAS Logo">
+      </figure>
+
+      <section class="settings-panel">
+        <h1 class="settings-title">SETTINGS</h1>
+
+        <!-- Row 1: Music -->
+        <div class="setting-row">
+          <span class="setting-label">Music</span>
+          <button class="btn toggle" id="set-music" aria-pressed="true">ON</button>
+        </div>
+
+        <!-- Row 2: Sound effects -->
+        <div class="setting-row">
+          <span class="setting-label">Sound Effects</span>
+          <button class="btn toggle" id="set-sfx" aria-pressed="true">ON</button>
+        </div>
+
+        <!-- Row 3: Volume -->
+        <div class="setting-row">
+          <span class="setting-label">Volume</span>
+          <div class="slider-wrap">
+            <input class="slider" id="set-volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+            <span class="volume-value" id="volume-value">80%</span>
+          </div>
+        </div>
+
+        <!-- Add more .setting-row blocks here (copy one of the rows above).
+             If you add rows, change repeat(3, 1fr) in .settings-panel in game.css. -->
+      </section>
+    </div>
+
+  </main>
+
+  <a class="btn btn-back" href="index.html">BACK</a>
+
+  <script>
+    // Settings are saved in the browser so they stay after you leave the page.
+    // Other pages can read them with localStorage.getItem('senyas.music') etc.
+    var KEY = { music: 'senyas.music', sfx: 'senyas.sfx', volume: 'senyas.volume' };
+
+    function save(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+    function load(key, fallback) {
+      try {
+        var v = localStorage.getItem(key);
+        return v === null ? fallback : v;
+      } catch (e) { return fallback; }
+    }
+
+    // ----- ON / OFF toggles -----
+    function setupToggle(id, key) {
+      var btn = document.getElementById(id);
+      function apply(isOn) {
+        btn.setAttribute('aria-pressed', isOn);
+        btn.textContent = isOn ? 'ON' : 'OFF';
+      }
+      apply(load(key, 'true') === 'true');
+      btn.onclick = function () {
+        var next = btn.getAttribute('aria-pressed') !== 'true';
+        apply(next);
+        save(key, next);
+        // TODO: start/stop the sound here
+      };
+    }
+    setupToggle('set-music', KEY.music);
+    setupToggle('set-sfx',   KEY.sfx);
+
+    // ----- Volume slider -----
+    var slider = document.getElementById('set-volume');
+    var valueLabel = document.getElementById('volume-value');
+    function showVolume() { valueLabel.textContent = slider.value + '%'; }
+
+    slider.value = load(KEY.volume, '80');
+    showVolume();
+    slider.oninput = function () {
+      showVolume();
+      save(KEY.volume, slider.value);
+      // TODO: apply volume to your audio here, e.g. audio.volume = slider.value / 100
+    };
+  </script>
+</body>
+</html>
 
