@@ -75,7 +75,8 @@ body {
 .logo {
   position: absolute;
   left: 10%;
-  top: 7%;
+  top: -5%;
+  /* top: 7%; */
   width: 80%;
   height: 55%;
   pointer-events: none;
@@ -139,9 +140,17 @@ body {
 }
 .btn-orange .slot { width: 100%; height: 100%; }
 
-/* the active audio button stays bright, the other is dimmed */
-.btn-orange[aria-pressed="false"] { filter: saturate(.75) brightness(.92); }
-.btn-orange[aria-pressed="false"]:hover { filter: brightness(1.1); }
+/* Dim only the music icon and orange tone when unselected, keep the red X bright */
+.btn-orange[aria-pressed="false"] {
+  background: #c96a14; /* Dimmed orange instead of filter on the whole button */
+  border-bottom-color: #7d3600;
+}
+.btn-orange[aria-pressed="false"] .slot {
+  filter: brightness(.88);
+}
+.btn-orange[aria-pressed="false"]:hover {
+  filter: brightness(1.08);
+}
 
 /* ---------- Blue help button (bottom-right of the card) ---------- */
 .btn-blue {
@@ -161,4 +170,116 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   .btn:hover { transform: none; }
+}
+
+/* =========================================================================
+   ABOUT MODAL OVERLAY (Triggered by ? button)
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);         /* blurs the home menu behind the card */
+  -webkit-backdrop-filter: blur(8px); /* ensures support across all browsers */
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Centered inside the modal overlay */
+.about-card {
+  position: relative;
+  width: calc(var(--u) * 55);
+  padding: calc(var(--u) * 2.8) calc(var(--u) * 3.2);
+  background: linear-gradient(180deg, #320863 0%, #24044A 100%);
+  border: calc(var(--u) * .8) solid #90B8E8;
+  border-radius: calc(var(--u) * 2.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transform: scale(0.92);
+  transition: transform 0.2s ease;
+}
+
+.modal-backdrop.open .about-card {
+  transform: scale(1);
+}
+
+/* Red X close button on the top-right corner of the purple box */
+.btn-close {
+  position: absolute;
+  top: calc(var(--u) * -1.8);
+  right: calc(var(--u) * -1.8);
+  width: calc(var(--u) * 4.5);
+  height: calc(var(--u) * 4.5);
+  border-radius: 50%;
+  background: var(--red);
+  border-bottom: calc(var(--u) * .45) solid #9C1A1A;
+  font-size: calc(var(--u) * 2.2);
+  display: grid;
+  place-items: center;
+}
+
+.btn-close.mute-badge {
+  top: calc(var(--u) * -0.7);
+  right: calc(var(--u) * -0.7);
+  width: calc(var(--u) * 2.5);
+  height: calc(var(--u) * 2.5);
+  font-size: calc(var(--u) * 1.3);
+  border-bottom-width: calc(var(--u) * .25);
+  pointer-events: none;
+}
+
+/* ---------- Top row: Logo on the left + 2-line text on the right ---------- */
+.about-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1.5);
+  margin-bottom: calc(var(--u) * .6);
+}
+
+/* ---------- "is a gamified / educational platform" ---------- */
+.about-lead {
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1.25;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;          /* keeps "educational platform" strictly on 2 lines */
+  padding-bottom: calc(var(--u) * .4);
+}
+
+/* ---------- Paragraph text inside the purple card ---------- */
+.about-body {
+  margin: 0;
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1.32;
+  font-weight: 700;
+  text-align: justify;
+  text-align-last: left;
+}
+
+/* ---------- Container that reserves space for the logo ---------- */
+.inline-logo-box {
+  position: relative;
+  width: calc(var(--u) * 23);
+  height: calc(var(--u) * 9.5);
+  flex-shrink: 0;
+}
+
+/* ---------- Scales and positions the SenYAS logo cleanly ---------- */
+.inline-logo {
+  position: absolute;
+  left: -58%;
+  top: -85%;
+  width: 240%;
+  height: 240%;
+  object-fit: contain;
+  pointer-events: none;
 }
