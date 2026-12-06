@@ -386,15 +386,15 @@ body {
 
   /* Centered, well-proportioned teal card */
   .card {
-    left: 12%; top: 26%;
-    width: 76%; height: 46%;
+    left: 12%; top: 29%;
+    width: 76%; height: 44%;
     border-radius: 6vw;
   }
 
   /* SenYAS logo overlapping the top of the card */
   .logo {
     left: 5%; top: 10%;
-    width: 90%; height: 35%;
+    width: 90%; height: 32%;
     transform: scale(1.25);
   }
 
