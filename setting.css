@@ -1,1 +1,136 @@
 
+.mode-content {
+  position: absolute;
+  left: 10%;
+  top: 40%;
+  width: 80%;
+  height: 50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 1.5);
+  text-align: center;
+}
+
+.mode-title {
+  margin: 0;
+  font-size: calc(var(--u) * 5);
+  letter-spacing: .03em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+}
+
+.mode-note {
+  margin: 0;
+  font-size: calc(var(--u) * 2.4);
+  font-weight: 700;
+  opacity: .9;
+}
+
+/* BACK button as a link, always visible on these pages */
+a.btn-back {
+  text-decoration: none;
+  opacity: 1;
+  transform: none;
+}
+
+
+/* =========================================================================
+   SETTINGS PAGE
+   ========================================================================= */
+
+.settings-panel {
+  position: absolute;
+  left: 10%;
+  top: 34%;
+  width: 80%;
+  height: 58%;
+  display: grid;
+  grid-template-rows: auto repeat(3, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * .6);
+}
+
+.settings-title {
+  margin: 0;
+  text-align: center;
+  font-size: calc(var(--u) * 3.6);
+  letter-spacing: .04em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+}
+
+/* One setting = label on the left, control on the right */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  padding: 0 calc(var(--u) * 2.4);
+  height: 100%;
+  max-height: calc(var(--u) * 6.4);
+  background: rgba(0, 0, 0, .16);
+  border-radius: 999px;
+}
+
+.setting-label {
+  font-size: calc(var(--u) * 2.8);
+  letter-spacing: .02em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+}
+
+/* ON / OFF pill toggle */
+.toggle {
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 4.4);
+  font-size: calc(var(--u) * 2.2);
+  background: var(--red);
+  border-bottom: calc(var(--u) * .5) solid #9C1A1A;
+  border-radius: 999px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+}
+.toggle[aria-pressed="true"] {
+  background: #3BA55D;
+  border-bottom-color: #247A41;
+}
+
+/* Volume slider */
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+}
+
+.volume-value {
+  min-width: calc(var(--u) * 5.5);
+  text-align: right;
+  font-size: calc(var(--u) * 2.4);
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 1.6);
+  background: rgba(255, 255, 255, .85);
+  border-radius: 999px;
+  outline: none;
+  cursor: url("assets/images/cursor.png") 0 0, pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--u) * 3.6);
+  height: calc(var(--u) * 3.6);
+  background: var(--orange);
+  border: calc(var(--u) * .4) solid #A84300;
+  border-radius: 50%;
+  cursor: url("assets/images/cursor.png") 0 0, pointer;
+}
+.slider::-moz-range-thumb {
+  width: calc(var(--u) * 3.6);
+  height: calc(var(--u) * 3.6);
+  background: var(--orange);
+  border: calc(var(--u) * .4) solid #A84300;
+  border-radius: 50%;
+  cursor: url("assets/images/cursor.png") 0 0, pointer;
+}
+.slider:focus-visible { outline: 4px solid #fff; outline-offset: 6px; }
