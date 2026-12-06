@@ -393,7 +393,7 @@ body {
 
   /* SenYAS logo overlapping the top of the card */
   .logo {
-    left: 5%; top: 10%;
+    left: 5%; top: 13%;
     width: 90%; height: 32%;
     transform: scale(1.25);
   }
