@@ -32,6 +32,9 @@ body {
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
+
+
+  cursor: URL("assets/images/cursor.png") 0 0, auto;
 }
 
 /* =========================================================================
