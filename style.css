@@ -405,15 +405,26 @@ body {
   .stage { width: 100vw; height: 100dvh; aspect-ratio: auto; }
 
   /* Centered, well-proportioned teal card */
-  .card {
-    left: 12%; top: 29%;
-    width: 76%; height: 44%;
-    border-radius: 6vw;
+  .card.folder-card {
+    left: 11%; top: 36.5%;
+    width: 78%; height: 36%;
+    border-radius: 5vw 0 5vw 5vw;
+  }
+
+  .card.folder-card::before  {
+    content: "";
+    position: absolute;
+    top: -7.8vw;
+    width: 51%;
+    height: 10.8vw;
+    border-radius: 4vw 4vw 0 0;
+    right: 0;
+    background: var(--teal);
   }
 
   /* SenYAS logo overlapping the top of the card */
   .logo {
-    left: 5%; top: 13%;
+    left: 5%; top: 14%;
     width: 90%; height: 32%;
     transform: scale(1.25);
   }
