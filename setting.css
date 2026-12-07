@@ -202,7 +202,7 @@ a.btn-back {
 
   .settings-title {  font-size: 7.2vw;}
 
-  .setting-row { padding: 0 4.5vw; height: 12.5vw; max-height: none; gap: 2vw; }
+  .setting-row { padding: 0 4.5vw; height: 15vw; max-height: none; gap: 2vw; }
   /* Larger, easier-to-read labels */
   .setting-label {  font-size: 4.6vw; }
   /* Larger ON / OFF pill buttons */
