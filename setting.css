@@ -14,6 +14,11 @@ body {
 
 
 
+/* Extra styles for single-player.html and multiplayer.html.
+   Load AFTER style.css. (Settings now pops up inside index.html,
+   so its styles live in style.css.) */
+
+/* Title + message inside the teal card */
 .mode-content {
   position: absolute;
   left: 10%;
@@ -47,6 +52,7 @@ a.btn-back {
   opacity: 1;
   transform: none;
 }
+
 
 
 /* =========================================================================
