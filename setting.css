@@ -193,18 +193,18 @@ a.btn-back {
    MOBILE PORTRAIT RESPONSIVE LAYOUT (Settings & Mode Pages)
    ========================================================================= */
 @media (max-width: 768px) and (orientation: portrait) {
-  .card { left: 6%; top: 23%; width: 88%; height: 50%; border-radius: 6vw;}
+  .card { left: 6%; top: 21%; width: 88%; height: 54%; border-radius: 6vw;}
 
   /* Logo inside .card on settings.html */
-  .card .logo { left: 14%; top: 3%; width: 72%;height: 27%; transform: none;}
+  .card .logo { left: 14%; top: 2.5%; width: 72%;height: 26%; transform: none;}
 
-  .settings-panel { left: 7%; top: 32%; width: 86%; height: 59%; gap: 2.6vw; grid-template-rows: repeat(3, 1fr);}
+  .settings-panel { left: 6%; top: 30%; width: 88%; height: 63%; gap: 2.8vw; grid-template-rows: repeat(3, 1fr);}
 
   .settings-title {  font-size: 7.2vw;}
 
-  .setting-row { padding: 0 4.5vw; max-height: 12.5vw; max-height: none; gap: 2vw; }
+  .setting-row { padding: 0 4.5vw; height: 12.5vw; max-height: none; gap: 2vw; }
   /* Larger, easier-to-read labels */
-  .setting-label {  font-size: 4.8vw; }
+  .setting-label {  font-size: 4.6vw; }
   /* Larger ON / OFF pill buttons */
   .toggle { width: 21vw; height: 9vw; font-size: 4.4vw; border-bottom-width: 1.1vw; flex-shrink: 0;}
   /* Volume slider + fixed-width percentage so 100% never shifts the layout */
