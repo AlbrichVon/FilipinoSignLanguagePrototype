@@ -75,36 +75,38 @@ a.btn-back {
 /* =========================================================================
    SETTINGS PAGE
    ========================================================================= */
-
+/* Balanced, centered teal card for Settings */
+.card {
+  position: absolute;
+  left: 21%;
+  top: 23.5%;
+  width: 57%;
+  height: 53%;
+  background: var(--teal);
+  border-radius: calc(var(--u) * 3.2);
+}
+  
 /* Places the SenYAS logo cleanly inside the top of the teal box */
 .card .logo {
   position: absolute;
-  left: 15%;
-  top: -12%;
-  width: 70%;
-  height: 55%;
-  transform: scale(1.1);
+  left: 17%;
+  top: 2%;
+  width: 66%;
+  height: 30%;
+  transform: none;
   pointer-events: none;
 }
   
 .settings-panel {
   position: absolute;
-  left: 8%;
-  top: 30%;
-  width: 84%;
-  height: 63%;
+  left: 6%;
+  top: 33%;
+  width: 82%;
+  height: 62%;
   display: grid;
   grid-template-rows: auto repeat(3, 1fr);
   align-items: center;
-  gap: calc(var(--u) * 1.8);
-}
-
-.settings-title {
-  margin: 0;
-  text-align: center;
-  font-size: calc(var(--u) * 3.6);
-  letter-spacing: .04em;
-  text-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+  gap: calc(var(--u) * 1.2);
 }
 
 /* One setting = label on the left, control on the right */
@@ -112,16 +114,16 @@ a.btn-back {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: calc(var(--u) * 2);
-  padding: 0 calc(var(--u) * 2.8);
-  height: 100%;
-  max-height: calc(var(--u) * 6);
-  background: rgba(0, 0, 0, .2);
+  gap: calc(var(--u) * 1.6);
+  padding: 0 calc(var(--u) * 2.3);
+  height: calc(var(--u) * 6.8);
+  max-height: none;
+  background: rgba(0, 0, 0, .18);
   border-radius: 999px;
 }
 
 .setting-label {
-  font-size: calc(var(--u) * 2.8);
+  font-size: calc(var(--u) * 3.3);
   letter-spacing: .02em;
   text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
 }
@@ -191,16 +193,16 @@ a.btn-back {
    MOBILE PORTRAIT RESPONSIVE LAYOUT (Settings & Mode Pages)
    ========================================================================= */
 @media (max-width: 768px) and (orientation: portrait) {
-  .card { left: 6%; top: 20%; width: 88%; height: 55%; border-radius: 6vw;}
+  .card { left: 6%; top: 23%; width: 88%; height: 50%; border-radius: 6vw;}
 
   /* Logo inside .card on settings.html */
-  .card .logo { left: 10%; top: -10%; width: 80%;height: 46%; transform: scale(1.05);}
+  .card .logo { left: 14%; top: 3%; width: 72%;height: 27%; transform: none;}
 
-  .settings-panel { left: 6%; top: 26%; width: 88%; height: 68%; gap: 2.1vw; }
+  .settings-panel { left: 7%; top: 32%; width: 86%; height: 59%; gap: 2.6vw; grid-template-rows: repeat(3, 1fr);}
 
   .settings-title {  font-size: 7.2vw;}
 
-  .setting-row { padding: 0 4.5vw; max-height: 13vw; gap: 2vw; }
+  .setting-row { padding: 0 4.5vw; max-height: 12.5vw; max-height: none; gap: 2vw; }
   /* Larger, easier-to-read labels */
   .setting-label {  font-size: 4.8vw; }
   /* Larger ON / OFF pill buttons */
