@@ -96,7 +96,7 @@ a.btn-back {
   display: grid;
   grid-template-rows: auto repeat(3, 1fr);
   align-items: center;
-  gap: calc(var(--u) * .1.8);
+  gap: calc(var(--u) * 1.8);
 }
 
 .settings-title {
@@ -222,6 +222,7 @@ a.btn-back {
 
   a.btn-back {
     bottom: 6vw; left: 6vw; padding: 2.5vw 5vw; font-size: 4.5vw;}
+}
 }
 
 
