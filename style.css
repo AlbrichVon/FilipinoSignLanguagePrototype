@@ -61,8 +61,8 @@ body {
 /* ---------- Folder Shape (Main screen only) ---------- */
 .card.folder-card {
   position: absolute;
-  left: 21%;  top: 33%; /* Slightly lowered so the tab sits nicely behind the logo */
-  width: 58%; height: 46.5%;
+  left: 18%;  top: 33%; /* Slightly lowered so the tab sits nicely behind the logo */
+  width: 64%; height: 46.5%;
   background: var(--teal);
   border-radius: calc(var(--u) * 2.8) 0 calc(var(--u) * 2.8) calc(var(--u) * 2.8); /* Flat top-right so tab connects seamlessly */
 }
@@ -128,7 +128,7 @@ body {
 /* ---------- Red pill buttons ---------- */
 .menu {
   position: absolute;
-  left: 30.3%;  top: 39.6%;
+  left: 27.5%;  top: 39.6%;
   width: 39.7%; height: 35.3%;
   display: grid;
   grid-template-rows: repeat(3, 1fr);
@@ -181,7 +181,7 @@ body {
 /* ---------- Blue help button (bottom-right of the card) ---------- */
 .btn-blue {
   position: absolute;
-  left: 73.9%;  top: 65.1%;
+  left: 78.2%;  top: 65.1%;
   width: calc(var(--u) * 7.8);
   height: calc(var(--u) * 7.8);
   font-size: calc(var(--u) * 4.4);
