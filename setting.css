@@ -14,9 +14,27 @@ body {
 
 
 
-/* Extra styles for single-player.html and multiplayer.html.
-   Load AFTER style.css. (Settings now pops up inside index.html,
-   so its styles live in style.css.) */
+/* ---------- Settings pop-up animation ---------- */
+#settingsModal .card_play {
+  opacity: 0;
+  transform: scale(0.65) translateY(calc(var(--u) * 2));
+  transition: transform 0.34s cubic-bezier(0.36, -0.45, 0.65, 1),
+              opacity 0.25s ease 0.2s;
+}
+#settingsModal.open .card_play {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.2s ease;
+}
+#settingsModal .btn-back {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 1.5));
+}
+#settingsModal.open .btn-back {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* Title + message inside the teal card */
 .mode-content {
@@ -52,7 +70,6 @@ a.btn-back {
   opacity: 1;
   transform: none;
 }
-
 
 
 /* =========================================================================
