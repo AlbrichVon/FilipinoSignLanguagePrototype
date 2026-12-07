@@ -128,8 +128,8 @@ body {
 /* ---------- Red pill buttons ---------- */
 .menu {
   position: absolute;
-  left: 30.15%;  top: 39.6%;
-  width: 39.7%; height: 35.3%;
+  left: 28%;  top: 39.6%;
+  width: 44%; height: 35.3%;
   display: grid;
   grid-template-rows: repeat(3, 1fr);
   gap: calc(var(--u) * 1.2);
