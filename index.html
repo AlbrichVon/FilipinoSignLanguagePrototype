@@ -162,6 +162,28 @@
     document.getElementById('btn-single').onclick = function () { location.href = 'single-player.html'; };
     document.getElementById('btn-multi').onclick  = function () { location.href = 'multiplayer.html'; };
 
+    //transitionizationism
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('a[href$=".html"], button');
+      if (!trigger) return;
+
+      // 1. If it's an <a href="...html"> link (like BACK on settings.html)
+      const href = trigger.getAttribute('href');
+      if (href && href.endsWith('.html')) {
+        e.preventDefault();
+        document.body.classList.add('is-leaving');
+        setTimeout(() => { window.location.href = href; }, 260);;
+        return;
+      }
+
+      // 2. If it's the SETTINGS <button> on index.html
+      if (trigger.textContent.trim().toUpperCase() === 'SETTINGS') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.body.classList.add('is-leaving');
+        setTimeout(() => { window.location.href = 'settings.html'; }, 260);
+      }
+    }, true);
 
   </script>
 </body>
