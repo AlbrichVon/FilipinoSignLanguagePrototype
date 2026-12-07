@@ -76,16 +76,27 @@ a.btn-back {
    SETTINGS PAGE
    ========================================================================= */
 
+/* Places the SenYAS logo cleanly inside the top of the teal box */
+.card .logo {
+  position: absolute;
+  left: 15%;
+  top: -12%;
+  width: 70%;
+  height: 55%;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+  
 .settings-panel {
   position: absolute;
-  left: 10%;
-  top: 34%;
-  width: 80%;
-  height: 58%;
+  left: 8%;
+  top: 31%;
+  width: 84%;
+  height: 62%;
   display: grid;
   grid-template-rows: auto repeat(3, 1fr);
   align-items: center;
-  gap: calc(var(--u) * .6);
+  gap: calc(var(--u) * .1);
 }
 
 .settings-title {
@@ -183,9 +194,9 @@ a.btn-back {
   .card { left: 6%; top: 20%; width: 88%; height: 55%; border-radius: 6vw;}
 
   /* Logo inside .card on settings.html */
-  .card .logo { left: -5%; top: -27%; width: 110%;height: 58%; transform: scale(1.15);}
+  .card .logo { left: 10%; top: -10%; width: 80%;height: 46%; transform: scale(1.05);}
 
-  .settings-panel { left: 6%; top: 25%; width: 88%; height: 69%; gap: 2.5vw; }
+  .settings-panel { left: 6%; top: 26%; width: 88%; height: 68%; gap: 2.5vw; }
 
   .settings-title {  font-size: 7.2vw;}
 
