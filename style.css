@@ -424,9 +424,9 @@ body {
 
   /* SenYAS logo overlapping the top of the card */
   .logo {
-    left: 5%; top: 14%;
+    left: 5%; top: 17.5%;
     width: 90%; height: 32%;
-    transform: scale(1.25);
+    transform: scale(1.22);
   }
 
   /* Red pill buttons (normal pill height, not tall ovals) */
@@ -453,7 +453,7 @@ body {
 
   /* ---------- Play Modal on Mobile ---------- */
   .card_play { width: 82vw; height: 58vw; border-radius: 6vw; }
-  .play-logo { left: -12%; top: -32%; width: 124%; height: 75%;}
+  .play-logo { left: -18%; top: -48%; width: 136%; height: 92%;}
   .play-menu { left: 14%; top: 36%; width: 72%; height: 52%; gap: 3vw; }
   .btn-back { bottom: 6vw; left: 6vw; padding: 2.5vw 5vw; font-size: 4.5vw;}
 
