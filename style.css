@@ -46,13 +46,34 @@ body {
 .stage {
 }
 
-/* ---------- Teal card ---------- */
+/* ---------- Teal card (Default rounded rectangle for Settings & other screens) ---------- */
 .card {
   position: absolute;
   left: 22.6%;  top: 24.1%;
   width: 55.1%; height: 55.9%;
   background: var(--teal);
   border-radius: calc(var(--u) * 3.2);
+}
+
+/* ---------- Folder Shape (Main screen only) ---------- */
+.card.folder-card {
+  position: absolute;
+  left: 22.5%;  top: 33%; /* Slightly lowered so the tab sits nicely behind the logo */
+  width: 54.5%; height: 46.5%;
+  background: var(--teal);
+  border-radius: calc(var(--u) * 2.8) 0 calc(var(--u) * 2.8) calc(var(--u) * 2.8); /* Flat top-right so tab connects seamlessly */
+}
+
+/* Folder Tab on the Top-Right */
+.card.folder-card::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: calc(var(--u) * -7.2); /* How tall the folder tab sticks up */
+  width: 51%;                 /* Width of the folder tab */
+  height: calc(var(--u) * 8); /* Overlaps slightly into the card to avoid gaps */
+  background: var(--teal);
+  border-radius: calc(var(--u) * 2.4) calc(var(--u) * 2.4) 0 0;
 }
 
 /* ---------- Image slots (logo + audio icons) ---------- */
@@ -73,7 +94,6 @@ body {
   letter-spacing: .05em;
 }
 
-/* ---------- Logo banner (overlaps the top of the card) ---------- */
 /* ---------- Logo banner (overlaps the top of the card) ---------- */
 .logo {
   position: absolute;
