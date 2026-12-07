@@ -44,6 +44,9 @@ body {
    100% 100% fits it exactly with no cropping and no bars.
    ========================================================================= */
 .stage {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 4 / 3;
 }
 
 /* ---------- Teal card (Default rounded rectangle for Settings & other screens) ---------- */
@@ -98,7 +101,7 @@ body {
 .logo {
   position: absolute;
   left: 10%;
-  top: -5%;
+  top: -2.5%;
   /* top: 7%; */
   width: 80%;
   height: 55%;
