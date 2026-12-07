@@ -78,6 +78,37 @@
         </div>
       </div>
     </div>
+  <!-- ADD: Settings popup -->
+<div id="settingsModal" class="modal-backdrop pop" aria-hidden="true">
+  <div class="card_play">
+    <figure class="slot play-logo">
+      <img src="assets/images/LOGO_DESIGN.png" alt="SenYAS Logo">
+    </figure>
+
+    <section class="settings-panel">
+      <h2 class="settings-title">SETTINGS</h2>
+
+      <div class="setting-row">
+        <span class="setting-label">Music</span>
+        <button class="btn toggle" id="set-music" aria-pressed="true">ON</button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">Sound Effects</span>
+        <button class="btn toggle" id="set-sfx" aria-pressed="true">ON</button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">Volume</span>
+        <div class="slider-wrap">
+          <input class="slider" id="set-volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+          <span class="volume-value" id="volume-value">80%</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <button class="btn btn-back" id="closeSettings">BACK</button>
+</div>
 
   <script>
     document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
