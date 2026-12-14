@@ -98,11 +98,24 @@
   </div>
 
   <script>
-    // Direct PLAY button -> profile.html
+    // PLAY: first-time learners create a profile; returning learners skip it.
+    // profile.html saves { nickname, buddy, stars } under 'senyas_profile'.
     document.getElementById('btn-play').onclick = function () {
+      var destination = 'profile.html';
+      try {
+        var savedProfile = JSON.parse(localStorage.getItem('senyas_profile') || 'null');
+        var validBuddies = ['dog', 'cat', 'bunny', 'bird', 'owl', 'frog'];
+        if (savedProfile && typeof savedProfile.nickname === 'string' &&
+            savedProfile.nickname.trim() &&
+            validBuddies.indexOf(savedProfile.buddy) !== -1) {
+          destination = 'dashboard.html';
+        }
+      } catch (error) {
+        // Missing/invalid local data: show the profile creation page.
+      }
       document.body.classList.add('is-leaving');
       setTimeout(function () {
-        window.location.href = 'profile.html';
+        window.location.href = destination;
       }, 260);
     };
 
