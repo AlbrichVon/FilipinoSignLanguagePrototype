@@ -39,14 +39,14 @@
 
         <!-- 6 Character Cards with Circular Canvas Elements (Blank until you add your .png files) -->
         <div class="buddy-grid" role="radiogroup" aria-label="Piliin ang inyong character">
+          <button type="button" class="buddy-option selected" data-buddy="dog" role="radio" aria-checked="true">
+            <canvas class="avatar-canvas" width="110" height="110" data-buddy="dog"></canvas>
+            <span class="buddy-name">Aso</span>
+          </button>
+
           <button type="button" class="buddy-option" data-buddy="cat" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="cat"></canvas>
             <span class="buddy-name">Pusa</span>
-          </button>
-
-          <button type="button" class="buddy-option selected" data-buddy="bear" role="radio" aria-checked="true">
-            <canvas class="avatar-canvas" width="110" height="110" data-buddy="bear"></canvas>
-            <span class="buddy-name">Oso</span>
           </button>
 
           <button type="button" class="buddy-option" data-buddy="bunny" role="radio" aria-checked="false">
@@ -101,18 +101,18 @@
     /* =========================================================================
        AVATAR PNG PATHS — PUT YOUR CUSTOM .PNG FILENAMES HERE LATER
        Leave as "" right now so the circular canvases stay blank.
-       Example once ready: cat: "assets/images/avatars/cat.png"
+       Example once ready: dog: "assets/images/avatars/dog.png"
        ========================================================================= */
     const AVATAR_IMAGES = {
+      dog:   "", // e.g. "assets/images/avatars/dog.png"
       cat:   "", // e.g. "assets/images/avatars/cat.png"
-      bear:  "", // e.g. "assets/images/avatars/bear.png"
       bunny: "", // e.g. "assets/images/avatars/bunny.png"
       bird:  "", // e.g. "assets/images/avatars/bird.png"
       owl:   "", // e.g. "assets/images/avatars/owl.png"
       frog:  ""  // e.g. "assets/images/avatars/frog.png"
     };
 
-    let selectedBuddy = "bear";
+    let selectedBuddy = "dog";
     const loadedImages = {};
 
     function drawCircularAvatar(canvas, buddyKey) {
