@@ -1,81 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SenYAS - Who is learning today?</title>
+  <title>SenYAS - Sino mag lalaro ngayon?</title>
   <link rel="stylesheet" href="profile.css">
   <link rel="icon" type="image/png" href="assets/images/LOGO_DESIGN.png">
 </head>
 <body>
 
-  <!-- Decorative pastel corner shapes matching the design -->
-  <div class="bg-blob bg-blob-top" aria-hidden="true"></div>
-  <div class="bg-blob bg-blob-bottom" aria-hidden="true"></div>
-
   <main class="profile-container">
     <!-- Top Header -->
     <header class="profile-header">
-      <a href="index.html" class="back-btn" aria-label="Back to Start Menu">
-        <span>&#8249;</span>
+      <a href="index.html" class="btn btn-back" aria-label="Bumalik sa Start Menu">
+        &#9664; BUMALIK
       </a>
-      <h1>Sino ang mag-aaral ngayon?</h1>
+      <h1>Sino mag lalaro ngayon?</h1>
     </header>
 
-    <!-- Two-Column Card Grid -->
+    <!-- Two-Column Teal Card Grid -->
     <div class="cards-grid">
 
-      <!-- Left Card: Input & Buddy Selection -->
+      <!-- Left Teal Card: Nickname Input & Character Selection -->
       <section class="card form-card">
-        <label for="nicknameInput" class="field-label">Your nickname</label>
+        <label for="nicknameInput" class="field-label">Ano gusto mong itawag sayo(Nickname)</label>
         <input
           type="text"
           id="nicknameInput"
           class="nickname-input"
-          placeholder="Enter a nickname..."
+          placeholder="Ilagay ang palayaw..."
           value="Sunny"
           maxlength="20"
           autocomplete="off"
         >
-        <p class="helper-text">Use a fun nickname, not your real name.</p>
+        <p class="helper-text">Maaaring gumamit ng palayaw, hindi ang tunay mong pangalan.</p>
 
-        <h2 class="field-label buddy-heading">Piliin ang iyong character</h2>
+        <h2 class="field-label buddy-heading">Piliin ang inyong character</h2>
 
-        <!-- 6 Buddy Cards with Circular Canvas Elements (Blank until you add your .png files) -->
-        <div class="buddy-grid" role="radiogroup" aria-label="Pick your buddy">
+        <!-- 6 Character Cards with Circular Canvas Elements (Blank until you add your .png files) -->
+        <div class="buddy-grid" role="radiogroup" aria-label="Piliin ang inyong character">
           <button type="button" class="buddy-option" data-buddy="cat" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="cat"></canvas>
-            <span class="buddy-name">Cat</span>
+            <span class="buddy-name">Pusa</span>
           </button>
 
           <button type="button" class="buddy-option selected" data-buddy="bear" role="radio" aria-checked="true">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="bear"></canvas>
-            <span class="buddy-name">Bear</span>
+            <span class="buddy-name">Oso</span>
           </button>
 
           <button type="button" class="buddy-option" data-buddy="bunny" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="bunny"></canvas>
-            <span class="buddy-name">Bunny</span>
+            <span class="buddy-name">Kuneho</span>
           </button>
 
           <button type="button" class="buddy-option" data-buddy="bird" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="bird"></canvas>
-            <span class="buddy-name">Bird</span>
+            <span class="buddy-name">Ibon</span>
           </button>
 
           <button type="button" class="buddy-option" data-buddy="owl" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="owl"></canvas>
-            <span class="buddy-name">Owl</span>
+            <span class="buddy-name">Kuwago</span>
           </button>
 
           <button type="button" class="buddy-option" data-buddy="frog" role="radio" aria-checked="false">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="frog"></canvas>
-            <span class="buddy-name">Frog</span>
+            <span class="buddy-name">Palaka</span>
           </button>
         </div>
       </section>
 
-      <!-- Right Card: Live Preview & Save Action -->
+      <!-- Right Teal Card: Live Preview & Start Action -->
       <section class="card preview-card">
         <div class="preview-circle-wrap">
           <canvas id="previewCanvas" class="preview-canvas" width="170" height="170"></canvas>
@@ -83,18 +79,18 @@
 
         <h2 id="previewName" class="preview-name">Sunny</h2>
 
-        <button type="button" id="letsGoBtn" class="lets-go-btn">
-          <span>Let's go!</span>
-          <span class="arrow">&#8250;</span>
+        <button type="button" id="letsGoBtn" class="btn btn-red lets-go-btn">
+          <span>TARA NA!</span>
+          <span class="arrow">&#9654;</span>
         </button>
 
         <p id="saveStatus" class="save-status" aria-live="polite"></p>
 
         <div class="privacy-note">
-          <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
-          <p>No real names, photos or emails. Only your nickname and stars are kept on the class computer.</p>
+          <p>Walang tunay na pangalan, larawan, o email. Ang iyong palayaw at mga bituin lamang ang itatago sa computer.</p>
         </div>
       </section>
 
@@ -119,7 +115,6 @@
     let selectedBuddy = "bear";
     const loadedImages = {};
 
-    // Preload any PNGs you add to AVATAR_IMAGES and draw them inside circular canvases
     function drawCircularAvatar(canvas, buddyKey) {
       const ctx = canvas.getContext("2d");
       const w = canvas.width;
@@ -131,15 +126,15 @@
       // Clip canvas to a clean circle
       ctx.save();
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, radius - 2, 0, Math.PI * 2);
+      ctx.arc(w / 2, h / 2, radius - 3, 0, Math.PI * 2);
       ctx.closePath();
       ctx.clip();
 
-      // Blank soft cream circle background (stays empty until you add your .png)
-      ctx.fillStyle = "#FCFBF7";
+      // Clean blank circle background (stays empty until you add your .png)
+      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
       ctx.fillRect(0, 0, w, h);
 
-      // Draw your PNG inside the circle if a path is provided
+      // Draw your PNG inside the circle once added to AVATAR_IMAGES
       const img = loadedImages[buddyKey];
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.drawImage(img, 0, 0, w, h);
@@ -147,11 +142,11 @@
 
       ctx.restore();
 
-      // Subtle circular border ring
+      // Circular border ring
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, radius - 2, 0, Math.PI * 2);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#E6DEC8";
+      ctx.arc(w / 2, h / 2, radius - 3, 0, Math.PI * 2);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#FFD43B";
       ctx.stroke();
     }
 
@@ -163,7 +158,6 @@
       drawCircularAvatar(previewCanvas, selectedBuddy);
     }
 
-    // Load images if paths are filled in
     Object.keys(AVATAR_IMAGES).forEach((key) => {
       const src = AVATAR_IMAGES[key];
       if (src) {
@@ -174,7 +168,6 @@
       }
     });
 
-    // Initial blank circle render
     renderAllCanvases();
 
     // Live nickname update
@@ -183,10 +176,10 @@
 
     nicknameInput.addEventListener("input", () => {
       const clean = nicknameInput.value.trim();
-      previewName.textContent = clean || "Learner";
+      previewName.textContent = clean || "Manlalaro";
     });
 
-    // Buddy card selection
+    // Character card selection
     const buddyButtons = document.querySelectorAll(".buddy-option");
     buddyButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -209,19 +202,18 @@
       const nickname = nicknameInput.value.trim();
       if (!nickname) {
         nicknameInput.focus();
-        saveStatus.textContent = "Please type a nickname first!";
+        saveStatus.textContent = "Ilagay muna ang iyong palayaw!";
         return;
       }
 
       letsGoBtn.disabled = true;
-      saveStatus.textContent = "Saving profile...";
+      saveStatus.textContent = "Sine-save ang profile...";
 
       const payload = {
         nickname: nickname,
         buddy: selectedBuddy
       };
 
-      // Save locally so static GitHub Pages or offline tabs still remember the user
       localStorage.setItem("senyas_profile", JSON.stringify(payload));
 
       try {
@@ -234,17 +226,15 @@
         const result = await response.json();
         if (result.success) {
           localStorage.setItem("senyas_user_id", result.user_id);
-          saveStatus.textContent = "Saved! Starting lessons...";
+          saveStatus.textContent = "Naka-save na! Magsisimula na...";
         } else {
-          saveStatus.textContent = "Saved locally! Starting lessons...";
+          saveStatus.textContent = "Naka-save na! Magsisimula na...";
         }
       } catch (err) {
-        // Fallback if opened on static GitHub Pages without PHP/MySQL running
-        saveStatus.textContent = "Profile ready! Starting lessons...";
+        saveStatus.textContent = "Handa na! Magsisimula na...";
       }
 
       setTimeout(() => {
-        // Change 'lessons.html' to your actual gameplay/lesson page filename
         window.location.href = "lessons.html";
       }, 500);
     });
