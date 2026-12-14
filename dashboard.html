@@ -182,11 +182,41 @@
     }
 
      /* BACK button as a link, always visible on these pages */
-      a.btn-back {
-        text-decoration: none;
-        opacity: 1;
-        transform: none;
-      }
+      .btn-back {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            background: #EA7317;
+            border: none;
+            border-bottom: 5px solid #A8490B;
+            border-radius: 999px;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.15s ease;
+          }
+          
+          .btn-back:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+          }
+          
+          .btn-back:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+          }
     
     @media (max-width: 760px) {
       body { padding: 12px; align-items: flex-start; }
