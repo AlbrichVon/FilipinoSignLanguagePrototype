@@ -5,21 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SenYAS</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="assets\\images\\LOGO_DESIGN.png">
+  <link rel="icon" type="image/png" href="assets/images/LOGO_DESIGN.png">
 </head>
 <body>
 
-  <!-- The 4:3 stage. The background image is set on .stage in style.css.
-       Everything inside is positioned in % of the stage, so the menu always
-       lines up with the background at any screen size. -->
   <main class="stage">
-
     <!-- Teal card (decorative box) -->
     <div class="card folder-card"></div>
 
-<figure class="slot logo">
-  <img src="assets\\images\\LOGO_DESIGN.png" alt="Senyas Logo">
-</figure>
+    <!-- Main Logo -->
+    <figure class="slot logo">
+      <img src="assets/images/LOGO_DESIGN.png" alt="Senyas Logo">
+    </figure>
+
     <!-- Main buttons -->
     <nav class="menu">
       <button class="btn btn-red" id="btn-play">PLAY</button>
@@ -27,15 +25,13 @@
       <button class="btn btn-red" id="btn-exit">EXIT</button>
     </nav>
 
-
     <!-- Help button (bottom-right of the card) -->
     <button class="btn btn-blue" id="btn-help" aria-label="About">
       <span class="slot" data-label="?">
-          <img src="assets\\images\\blue-button.png" alt=""
-               onerror="this.parentNode.classList.add('missing');this.remove()">
+        <img src="assets/images/blue-button.png" alt=""
+             onerror="this.parentNode.classList.add('missing');this.remove()">
       </span>
     </button>
-
   </main>
 
   <!-- About Modal (Hidden until ? button is clicked) -->
@@ -44,7 +40,7 @@
       <button id="closeAbout" class="btn btn-close" aria-label="Close">✕</button>
       <div class="about-header">
         <div class="inline-logo-box">
-          <img src="assets\\images\\LOGO_DESIGN.png" alt="SenYas" class="inline-logo">
+          <img src="assets/images/LOGO_DESIGN.png" alt="SenYas" class="inline-logo">
         </div>
         <div class="about-lead">
           is a gamified<br>educational platform
@@ -56,65 +52,52 @@
     </div>
   </div>
 
-      <!-- Play Modal (Hidden until PLAY button is clicked) -->
-    <div id="playModal" class="play-backdrop" aria-hidden="true">
-      <button id="closePlay" class="btn btn-back" aria-label="Back to Home">◀ BACK</button>
+  <!-- Settings popup -->
+  <div id="settingsModal" class="modal-backdrop pop" aria-hidden="true">
+    <div class="card_play">
+      <figure class="slot play-logo">
+        <img src="assets/images/LOGO_DESIGN.png" alt="SenYAS Logo">
+      </figure>
 
-      <div class="card_play">
-        <!-- Overlapping SenYAS logo -->
-        <figure class="slot play-logo">
-          <img src="assets\\images\\LOGO_DESIGN.png" alt="SenYAS Logo">
-        </figure>
+      <section class="settings-panel">
+        <h2 class="settings-title">SETTINGS</h2>
 
-        <!-- Red pill buttons with your cropped text PNGs inside -->
-        <div class="play-menu">
-          <button class="btn btn-red mode-pill" id="btn-single" aria-label="Single Player">
-            <img src="assets\\images\\single-player.png" alt="Single Player">
-          </button>
-
-          <button class="btn btn-red mode-pill" id="btn-multi" aria-label="Multiplayer">
-            <img src="assets\\images\\multiplayer.png" alt="Multiplayer">
-          </button>
+        <div class="setting-row">
+          <span class="setting-label">Music</span>
+          <button class="btn toggle" id="set-music" aria-pressed="true">ON</button>
         </div>
-      </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Sound Effects</span>
+          <button class="btn toggle" id="set-sfx" aria-pressed="true">ON</button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Volume</span>
+          <div class="slider-wrap">
+            <input class="slider" id="set-volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+            <span class="volume-value" id="volume-value">80%</span>
+          </div>
+        </div>
+      </section>
     </div>
-  <!-- ADD: Settings popup -->
-<div id="settingsModal" class="modal-backdrop pop" aria-hidden="true">
-  <div class="card_play">
-    <figure class="slot play-logo">
-      <img src="assets/images/LOGO_DESIGN.png" alt="SenYAS Logo">
-    </figure>
-
-    <section class="settings-panel">
-      <h2 class="settings-title">SETTINGS</h2>
-
-      <div class="setting-row">
-        <span class="setting-label">Music</span>
-        <button class="btn toggle" id="set-music" aria-pressed="true">ON</button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-label">Sound Effects</span>
-        <button class="btn toggle" id="set-sfx" aria-pressed="true">ON</button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-label">Volume</span>
-        <div class="slider-wrap">
-          <input class="slider" id="set-volume" type="range" min="0" max="100" value="80" aria-label="Volume">
-          <span class="volume-value" id="volume-value">80%</span>
-        </div>
-      </div>
-    </section>
+    <button class="btn btn-back" id="closeSettings">BACK</button>
   </div>
-  <button class="btn btn-back" id="closeSettings">BACK</button>
-</div>
 
   <script>
-    document.getElementById('btn-settings').onclick = function () { location.href = 'settings.html'; };
-    document.getElementById('btn-exit').onclick     = function () { window.close(); };
-    
-        // About Modal (? button)
+    // Direct PLAY button -> profile.html
+    document.getElementById('btn-play').onclick = function () {
+      document.body.classList.add('is-leaving');
+      setTimeout(function () {
+        window.location.href = 'profile.html';
+      }, 260);
+    };
+
+    document.getElementById('btn-exit').onclick = function () {
+      window.close();
+    };
+
+    // About Modal (? button)
     var helpBtn    = document.getElementById('btn-help');
     var aboutModal = document.getElementById('aboutModal');
     var closeAbout = document.getElementById('closeAbout');
@@ -143,40 +126,19 @@
       }
     });
 
-    // Play Modal (PLAY button)
-    var playBtn   = document.getElementById('btn-play');
-    var playModal = document.getElementById('playModal');
-    var closePlay = document.getElementById('closePlay');
-
-    playBtn.onclick = function () {
-      playModal.classList.add('open');
-      playModal.setAttribute('aria-hidden', 'false');
-    };
-
-    closePlay.onclick = function () {
-      playModal.classList.remove('open');
-      playModal.setAttribute('aria-hidden', 'true');
-    };
-
-    // Mode selections (change filenames to match your game pages)
-    document.getElementById('btn-single').onclick = function () { location.href = 'single-player.html'; };
-    document.getElementById('btn-multi').onclick  = function () { location.href = 'multiplayer.html'; };
-
-    //transitionizationism
+    // Page leave transition for links and SETTINGS
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('a[href$=".html"], button');
       if (!trigger) return;
 
-      // 1. If it's an <a href="...html"> link (like BACK on settings.html)
       const href = trigger.getAttribute('href');
       if (href && href.endsWith('.html')) {
         e.preventDefault();
         document.body.classList.add('is-leaving');
-        setTimeout(() => { window.location.href = href; }, 260);;
+        setTimeout(() => { window.location.href = href; }, 260);
         return;
       }
 
-      // 2. If it's the SETTINGS <button> on index.html
       if (trigger.textContent.trim().toUpperCase() === 'SETTINGS') {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -184,7 +146,6 @@
         setTimeout(() => { window.location.href = 'settings.html'; }, 260);
       }
     }, true);
-
   </script>
 </body>
 </html>
