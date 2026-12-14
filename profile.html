@@ -37,7 +37,7 @@
 
         <h2 class="field-label buddy-heading">Piliin ang inyong character</h2>
 
-        <!-- 6 Character Cards with Circular Canvas Elements (Blank until you add your .png files) -->
+        <!-- 6 Character Cards with Circular Canvas Elements -->
         <div class="buddy-grid" role="radiogroup" aria-label="Piliin ang inyong character">
           <button type="button" class="buddy-option selected" data-buddy="dog" role="radio" aria-checked="true">
             <canvas class="avatar-canvas" width="110" height="110" data-buddy="dog"></canvas>
@@ -99,17 +99,15 @@
 
   <script>
     /* =========================================================================
-       AVATAR PNG PATHS — PUT YOUR CUSTOM .PNG FILENAMES HERE LATER
-       Leave as "" right now so the circular canvases stay blank.
-       Example once ready: dog: "assets/images/avatars/dog.png"
+       AVATAR PNG PATHS (Matched to assets/images/)
        ========================================================================= */
     const AVATAR_IMAGES = {
-      dog:   "", // e.g. "assets/images/avatars/dog.png"
-      cat:   "", // e.g. "assets/images/avatars/cat.png"
-      bunny: "", // e.g. "assets/images/avatars/bunny.png"
-      bird:  "", // e.g. "assets/images/avatars/bird.png"
-      owl:   "", // e.g. "assets/images/avatars/owl.png"
-      frog:  ""  // e.g. "assets/images/avatars/frog.png"
+      dog:   "assets/images/Aso_icon.png",
+      cat:   "assets/images/Pusa_icon.png",
+      bunny: "assets/images/kuneho_icon.png",
+      bird:  "assets/images/ibon_icon.png",
+      owl:   "assets/images/kwago_icon.png",
+      frog:  "assets/images/palaka_icon.png" 
     };
 
     let selectedBuddy = "dog";
@@ -130,11 +128,11 @@
       ctx.closePath();
       ctx.clip();
 
-      // Clean blank circle background (stays empty until you add your .png)
+      // Soft white background inside the circle
       ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
       ctx.fillRect(0, 0, w, h);
 
-      // Draw your PNG inside the circle once added to AVATAR_IMAGES
+      // Draw your animal PNG centered inside the circle
       const img = loadedImages[buddyKey];
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.drawImage(img, 0, 0, w, h);
