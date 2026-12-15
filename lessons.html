@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SENYAS | Piliin ang Aralin</title>
+  <link rel="icon" href="assets/images/LOGO_DESIGN.png" type="image/png">
+  <style>
+    /* SENYAS lesson selection: chalkboard-inspired carousel. */
+    :root {
+      --teal: #00999e;
+      --red: #e02d2b;
+      --yellow: #ffd43b;
+      --wood: #d7a352;
+      --wood-dark: #a67428;
+      --green: #446f60;
+      --white: #fffdf3;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(rgba(201,54,46,.35), rgba(201,54,46,.40)),
+                  url("assets/images/CLASSROOM_BG.png") center bottom/cover no-repeat;
+      color: #fff;
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+      font-weight: 800;
+      cursor: url("assets/images/cursor.png") 0 0, auto;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: min(1050px, 100%);
+      padding: clamp(22px, 3vw, 42px) 28px 112px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .page-head { align-self: stretch; display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4.1vw, 52px);
+      color: var(--yellow);
+      line-height: 1.07;
+      text-shadow: 0 3px 0 #712b10, 0 5px 12px #220f0d80;
+    }
+    .subtitle { margin: 10px 0 0; font-size: clamp(14px, 1.6vw, 19px); text-shadow: 0 2px 4px #250d0ac0; }
+    .stars { white-space: nowrap; background: var(--yellow); color: #674300; padding: 10px 18px; border: 2px solid #e4ae16; border-bottom: 5px solid #bd8300; border-radius: 999px; }
+    .stage { width: 100%; max-width: 920px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 12px; }
+    .arrow {
+      border: 0; width: 60px; height: 60px; border-radius: 100%;
+      color: #fff; background: #f8a6bd; border-bottom: 5px solid #ce718b;
+      box-shadow: 0 6px 13px #2e171644; font-size: 26px;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .arrow:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .arrow:active { transform: translateY(2px); }
+    .blackboard {
+      width: 100%; min-height: 475px; position: relative;
+      border: 14px solid var(--wood); border-bottom-width: 22px;
+      border-radius: 4px; background: linear-gradient(135deg, #4b7b69, var(--green));
+      box-shadow: inset 0 0 0 4px #35574880, 0 11px 0 var(--wood-dark), 0 19px 30px #21141155;
+      display: grid; place-items: center;
+      padding: 32px 20px 34px;
+    }
+    .blackboard::after {
+      content: ''; position: absolute; bottom: -22px; left: 9%; width: 82%; height: 10px;
+      border-radius: 100px; background: #b07b35; box-shadow: 0 3px 2px #6b431c55;
+    }
+    .board-content { width: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 25px; }
+    .subject-card {
+      position: relative;
+      width: min(320px, 100%);
+      aspect-ratio: 668 / 518;
+      overflow: hidden;
+      flex: none;
+      filter: drop-shadow(0 8px 7px rgba(25, 49, 42, .24));
+    }
+    .subject-image {
+      display: block;
+      position: absolute;
+      width: 153.293%;
+      height: 148.263%;
+      left: -26.6465%;
+      top: -24.1313%;
+      max-width: none;
+      object-fit: fill;
+      user-select: none;
+      pointer-events: none;
+    }
+    .select {
+      border: 4px solid #fff; border-radius: 21px; color: #2b2027;
+      background: #ffcbe0; border-bottom: 6px solid #d98bab;
+      padding: 12px 38px; min-width: 180px; font-size: 27px;
+      text-shadow: 1px 1px #fff; box-shadow: 0 7px 13px #203d3c55;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .select:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .select:active { transform: translateY(2px); }
+    .dots { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 22px; }
+    .dot {
+      border: 2px solid white; border-radius: 100px;
+      width: 13px; height: 13px; background: #ffffff88;
+      padding: 0; transition: width .2s ease, background .2s ease;
+    }
+    .dot.active { width: 36px; background: var(--yellow); }
+    .back {
+      position: fixed; left: 34px; bottom: 28px; z-index: 4;
+      border: 0; border-radius: 999px; padding: 14px 27px;
+      background: #ff7900; border-bottom: 6px solid #b54c00; color: #fff;
+      text-shadow: 0 2px 0 #8c37006b; text-decoration: none;
+      box-shadow: 0 7px 14px #1b130d55;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .back:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .subject-card.change { animation: changeSubject .26s ease both; }
+    @keyframes changeSubject { from { opacity: .6; transform: translateX(10px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @media (max-width: 700px) {
+      .page { justify-content: flex-start; padding: 20px 12px 108px; }
+      .page-head { flex-wrap: wrap; }
+      .stars { padding: 7px 13px; }
+      .stage { grid-template-columns: 43px minmax(0, 1fr) 43px; gap: 3px; }
+      .arrow { width: 40px; height: 40px; font-size: 18px; }
+      .blackboard { min-height: 372px; padding: 22px 8px; border-width: 9px; border-bottom-width: 16px; }
+      .blackboard::after { bottom: -16px; }
+      .board-content { gap: 20px; }
+      .subject-card { width: min(245px, 100%); }
+      .select { font-size: 21px; padding: 10px 19px; min-width: 145px; }
+      .back { left: 16px; bottom: 16px; padding: 11px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <div><h1>Piliin ang Aralin!</h1><p class="subtitle">Pumili ng module at simulan ang iyong FSL learning adventure!</p></div>
+      <div class="stars" aria-label="Stars earned">⭐ <span id="starCount">0</span></div>
+    </header>
+    <section class="stage" aria-label="Lesson selection">
+      <button type="button" class="arrow" id="previous" aria-label="Nakaraang module">◀</button>
+      <div class="blackboard" id="blackboard">
+        <div class="board-content">
+          <article class="subject-card" id="subjectCard" aria-live="polite">
+            <img class="subject-image" id="subjectImage" src="assets/images/alphabets.png" alt="ALPABETO" draggable="false">
+          </article>
+          <button type="button" class="select" id="selectLesson">PILIIN</button>
+        </div>
+      </div>
+      <button type="button" class="arrow" id="next" aria-label="Susunod na module">▶</button>
+    </section>
+    <div class="dots" id="dots" aria-label="Module selection indicators"></div>
+  </main>
+  <a href="dashboard.html" class="back">◀ BALIK</a>
+  <script>
+    // These are graphic lesson choices, not demonstrations of FSL signs.
+    // Create the corresponding .html lesson pages when their content is ready.
+    const modules = [
+      {name:'ALPABETO', image:'assets/images/alphabets.png', page:'alphabets.html'},
+      {name:'NUMERO', image:'assets/images/numbers.png', page:'numero.html'},
+      {name:'KULAY', image:'assets/images/colors.png', page:'colors.html'}
+    ];
+    let current = 0;
+    const card = document.getElementById('subjectCard');
+    const image = document.getElementById('subjectImage');
+    const dots = document.getElementById('dots');
+    function render() {
+      const chosen = modules[current];
+      image.src = chosen.image;
+      image.alt = chosen.name;
+      card.setAttribute('aria-label', chosen.name);
+      card.classList.remove('change');
+      void card.offsetWidth;
+      card.classList.add('change');
+      dots.replaceChildren(...modules.map((item, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dot' + (i === current ? ' active' : '');
+        button.setAttribute('aria-label', 'View ' + item.name);
+        button.setAttribute('aria-current', i === current ? 'true' : 'false');
+        button.addEventListener('click', () => { current = i; render(); });
+        return button;
+      }));
+    }
+    function change(offset) { current = (current + offset + modules.length) % modules.length; render(); }
+    document.getElementById('previous').addEventListener('click', () => change(-1));
+    document.getElementById('next').addEventListener('click', () => change(1));
+    document.getElementById('selectLesson').addEventListener('click', () => {
+      window.location.href = modules[current].page;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') change(-1);
+      if (event.key === 'ArrowRight') change(1);
+    });
+    let startX = null;
+    const board = document.getElementById('blackboard');
+    board.addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; }, {passive:true});
+    board.addEventListener('touchend', event => {
+      if (startX === null) return;
+      const delta = event.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) > 45) change(delta > 0 ? -1 : 1);
+      startX = null;
+    }, {passive:true});
+    try {
+      const progress = JSON.parse(localStorage.getItem('senyas_progress') || '{}');
+      const stars = Number(progress.stars);
+      document.getElementById('starCount').textContent = Number.isFinite(stars) ? Math.max(0, Math.floor(stars)) : '0';
+    } catch (_) { /* Show zero when no progress has been saved. */ }
+    render();
+  </script>
+</body>
+</html>
