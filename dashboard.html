@@ -215,6 +215,25 @@
       font-weight: 800;
       font-size: 14px;
     }
+        .leaderboard-button {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    
+    .leaderboard-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    
+    .leaderboard-button:active {
+      transform: translateY(1px);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .leaderboard-button {
+        transition: none;
+      }
+    }
 
      /* BACK button as a link, always visible on these pages */
       .btn-back {
