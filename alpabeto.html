@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENYAS | Alpabeto</title>
+  <link rel="icon" href="assets/images/LOGO_DESIGN.png" type="image/png">
+  <style>
+    /* SENYAS red / teal / yellow, matching the dashboard and lesson selector. */
+    :root {
+      --teal: #00999e;
+      --teal-dark: #007478;
+      --red: #d92b2b;
+      --red-dark: #9c1a1a;
+      --yellow: #ffd43b;
+      --cream: #fff5dd;
+      --ink: #243036;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+      background-color: #db392b;
+      background-image: linear-gradient(rgba(0,0,0,.36), rgba(0,0,0,.36)),
+        url("assets/images/WHOLE_BACKGROUND_DESIGN.png");
+      background-position: center bottom;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: var(--ink);
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+      font-weight: 800;
+      cursor: url("assets/images/cursor.png") 0 0, auto;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+    .app {
+      width: min(1020px, 100%);
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      border: 5px solid #fffdf3;
+      outline: 4px solid var(--teal);
+      border-radius: 27px;
+      padding: clamp(17px, 2.1vw, 25px);
+      background: #fff9eb;
+      box-shadow: 0 10px 0 var(--teal-dark), 0 20px 26px rgba(17, 43, 43, .34);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 42px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back {
+      flex: 0 0 auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 15px;
+      min-height: 43px;
+      text-decoration: none;
+      color: #fff;
+      border: 0;
+      border-bottom: 4px solid #a8490b;
+      border-radius: 999px;
+      background: #ea7317;
+      text-shadow: 0 2px 0 #94400b60;
+      box-shadow: 0 5px 10px #2a281e2a;
+      font-size: 14px;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .back:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .location {
+      color: #4b5861;
+      font-size: clamp(14px, 1.6vw, 18px);
+      line-height: 1.25;
+    }
+    .location strong { color: var(--teal-dark); }
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: clamp(12px, 1.5vw, 20px);
+      align-items: stretch;
+    }
+    .visual-column { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+    .video {
+      height: clamp(260px, 27vw, 315px);
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #fff;
+      border-radius: 21px;
+      background: linear-gradient(155deg, #d9f5ef 0%, #b7e5e0 55%, #fff1b5 100%);
+      box-shadow: 0 5px 0 #00747821;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video::before {
+      content: '';
+      position: absolute;
+      inset: auto auto -95px -70px;
+      width: 260px; height: 170px;
+      border-radius: 50%;
+      background: #fff2bb;
+    }
+    .placeholder-badge {
+      position: absolute;
+      z-index: 3;
+      right: 12px; top: 12px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      box-shadow: 0 3px 0 var(--red-dark);
+    }
+    .character-art {
+      width: min(67%, 295px);
+      height: 78%;
+      position: absolute;
+      top: 4%; left: 50%;
+      transform: translateX(-50%);
+      opacity: .96;
+    }
+    .video-note {
+      position: absolute;
+      z-index: 4;
+      bottom: 10px; left: 12px; right: 12px;
+      padding: 9px 11px;
+      border: 2px dashed var(--red);
+      border-radius: 13px;
+      background: rgba(255,253,243,.95);
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .video-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; }
+    .replay, .next {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 9px 14px; min-height: 42px;
+      border: 2px solid #ede9dd;
+      border-bottom-width: 4px;
+      border-radius: 13px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .replay:hover, .next:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+    .next {
+      margin-left: auto;
+      background: var(--yellow);
+      border-color: #d6a517;
+      color: #573900;
+    }
+    .next:disabled { opacity: .5; cursor: default; }
+    .demo-label {
+      color: #985144;
+      background: #fff0e9;
+      border: 1px dashed #de8971;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 10px;
+    }
+    .learning-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(16px, 2vw, 23px);
+      border: 3px solid #fff;
+      border-radius: 21px;
+      background: white;
+      box-shadow: 0 7px 0 #0074781b, 0 10px 17px #24303613;
+    }
+    h1 {
+      margin: 0;
+      color: var(--teal-dark);
+      font-size: clamp(66px, 6.5vw, 82px);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .subtitle {
+      margin: 4px 0 16px;
+      color: #48565e;
+      font-size: clamp(17px, 1.8vw, 21px);
+    }
+    .instructions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .instructions li {
+      display: flex; align-items: center;
+      gap: 10px;
+      font-size: clamp(13px, 1.25vw, 16px);
+      line-height: 1.25;
+    }
+    .number-box {
+      flex: 0 0 33px; width: 33px; height: 33px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--yellow);
+      color: #493606;
+      box-shadow: 0 3px 0 #e9b416;
+      font-size: 17px;
+    }
+    .practice {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 21px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 13px;
+      border: 0; border-bottom: 6px solid var(--red-dark);
+      border-radius: 16px;
+      color: #fff;
+      background: var(--red);
+      box-shadow: 0 5px 11px #00494f35;
+      font-size: clamp(13px, 1.5vw, 18px);
+      font-weight: 900;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .practice:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .practice:active { transform: translateY(1px); }
+    .practice-icon { font-size: 22px; }
+    .status { margin: 0; min-height: 14px; color: #703d31; font-size: 11px; }
+    dialog {
+      width: min(500px, calc(100% - 28px)); max-width: 100%;
+      border: 5px solid var(--teal);
+      border-radius: 23px;
+      padding: 24px;
+      background: #fffaf0;
+      box-shadow: 0 20px 40px #101c3280;
+      color: var(--ink); font-family: inherit;
+    }
+    dialog::backdrop { background: rgba(11, 31, 34, .72); }
+    dialog h2 { margin: 0 0 12px; color: var(--teal-dark); font-size: clamp(22px, 4vw, 30px); }
+    dialog p { font-weight: 600; line-height: 1.5; }
+    .activity-placeholder {
+      padding: 12px 14px; margin: 12px 0;
+      background: #eaf7f4; border: 2px dashed var(--teal);
+      border-radius: 14px; font-weight: 700;
+    }
+    .activity-placeholder b { display: block; margin-bottom: 3px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+    .modal-actions button {
+      border: 0; border-bottom: 4px solid #c1bba8;
+      border-radius: 12px; padding: 11px 15px;
+      background: #f0eee8; color: var(--ink);
+    }
+    .modal-actions .continue { background: var(--red); border-bottom-color: var(--red-dark); color: white; }
+    .modal-actions .continue:disabled { opacity: .55; cursor: default; }
+    @media (max-width: 820px) {
+      .columns { grid-template-columns: 1fr; }
+      .app { max-width: 590px; }
+      .video { height: 305px; }
+      .learning-card { padding: 22px; }
+      .practice { margin-top: 19px; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 14px 10px; }
+      .app { padding: 15px; border-radius: 21px; gap: 13px; }
+      .topbar, .top-left { gap: 9px; }
+      .back { padding: 8px 12px; min-height: 39px; font-size: 12px; }
+      .location { font-size: 13px; }
+      .video { height: 265px; }
+      .video-note { padding: 8px; left: 9px; right: 9px; bottom: 9px; font-size: 10px; }
+      .character-art { width: 75%; }
+      .video-controls { gap: 6px; }
+      .demo-label { order: 3; width: 100%; text-align: center; }
+      .replay, .next { padding: 8px 10px; font-size: 12px; }
+      .learning-card { padding: 18px; }
+      h1 { font-size: 65px; }
+      .subtitle { margin-bottom: 13px; }
+      .instructions li { font-size: 13px; }
+      .practice { min-height: 52px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* Learning blocks and activities: deliberately match existing SENYAS cards. */
+    [hidden] { display: none !important; }
+    .topbar { justify-content: space-between; flex-wrap: wrap; }
+    .stage-chip {
+      color: #614000; background: var(--yellow);
+      border: 2px solid #dfb21d; border-bottom: 4px solid #c89106;
+      border-radius: 999px; padding: 8px 13px; font-size: 12px;
+      white-space: nowrap;
+    }
+    .video-controls { gap: 8px; }
+    .previous { flex: 0 0 auto; }
+    .previous:disabled, .next:disabled { opacity: .52; cursor: not-allowed; transform: none; }
+    .video-note strong { color: var(--teal-dark); }
+    .lesson-subhead { margin: 2px 0 8px; color: var(--teal-dark); font-size: 13px; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      align-self: flex-start; background: #e2f8f3;
+      color: #006c70; border-radius: 999px;
+      padding: 7px 11px; font-size: 12px; margin-bottom: 13px;
+    }
+    .stage-heading { font-size: clamp(22px, 2.7vw, 30px); color: var(--teal-dark); margin: 0 0 11px; line-height: 1.1; }
+    .stage-copy { font-size: 13px; line-height: 1.5; color: #48565e; margin: 0 0 15px; font-weight: 700; }
+    .answer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0; }
+    .answer {
+      min-height: 76px; background: #fff8de; color: var(--ink); font-size: 37px;
+      border: 3px solid #ecd59b; border-bottom: 5px solid #debf73; border-radius: 17px;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .answer:hover { transform: translateY(-2px); background: #ffeeb6; }
+    .answer[aria-pressed="true"] { border-color: var(--teal-dark); background: #cbf5ed; color: #006b6f; }
+    .info-note {
+      color: #87564e; background: #fff4df; border: 1px dashed #dba77c;
+      border-radius: 12px; padding: 10px; margin: 7px 0;
+      font-size: 11px; line-height: 1.4; font-weight: 700;
+    }
+    .response-line { min-height: 20px; font-size: 12px; color: var(--teal-dark); margin: 9px 0 0; }
+    .activity-action {
+      min-height: 48px; padding: 10px 14px; border: none;
+      border-bottom: 5px solid var(--red-dark); border-radius: 15px;
+      background: var(--red); color: white; font-size: 15px; font-weight: 900;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .activity-action:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+    .activity-action:disabled { opacity: .55; cursor: not-allowed; }
+    .activity-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 13px; align-items: center; }
+    .camera-panel { background: linear-gradient(135deg, #d6f4ee, #afdfda); }
+    .camera-panel .camera-idle { text-align: center; padding: 16px; max-width: 280px; z-index: 1; }
+    .camera-icon { font-size: 68px; display: block; margin-bottom: 8px; }
+    .camera-idle p { margin: 0; font-size: 13px; line-height: 1.5; color: #31585b; }
+    .camera-panel video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .camera-panel .video-note { z-index: 3; }
+    .secondary-action {
+      min-height: 43px; padding: 9px 12px; border-radius: 13px; border: 2px solid #afe0d7;
+      border-bottom: 4px solid #80bab0; color: #005e61; background: #e7faf6; font-size: 12px;
+    }
+    .secondary-action:hover { filter: brightness(.97); }
+    /* Feedback outcomes from the study: interactive UI PREVIEW ONLY. */
+    .feedback-demo-tools {
+      margin-top: 10px;
+      padding: 11px;
+      border: 1px dashed #cba962;
+      border-radius: 13px;
+      background: #fffaf0;
+    }
+    .feedback-demo-tools p {
+      margin: 0 0 9px;
+      color: #765535;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .feedback-preview-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .feedback-preview-actions button {
+      flex: 1 1 140px;
+      min-height: 38px;
+      padding: 8px 9px;
+      border: 2px solid #d4ded9;
+      border-bottom-width: 4px;
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font-size: 11px;
+      transition: transform .18s ease;
+    }
+    .feedback-preview-actions button:hover { transform: translateY(-2px); }
+    /* Child-friendly SENYAS feedback popup, shared by both activities. */
+    .demo-hint {
+      margin: -4px 0 12px;
+      padding: 9px 11px;
+      background: #fff0bf;
+      border: 2px dashed #e7b32a;
+      border-radius: 12px;
+      color: #624a12;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .feedback-popup {
+      position: fixed;
+      width: min(420px, calc(100% - 28px));
+      max-width: 100%;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      margin: auto;
+      padding: 24px 22px 21px;
+      border: 5px solid var(--teal);
+      border-bottom: 9px solid var(--teal-dark);
+      border-radius: 26px;
+      background: #fffaf0;
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(7, 28, 38, .48);
+      text-align: center;
+      font-family: inherit;
+    }
+    .feedback-popup::backdrop {
+      background: rgba(5, 33, 38, .73);
+      backdrop-filter: blur(3px);
+    }
+    .feedback-popup[data-outcome="retry"] {
+      border-color: #f3b931;
+      border-bottom-color: #d9970b;
+    }
+    .feedback-face {
+      display: grid;
+      place-items: center;
+      width: 90px;
+      height: 90px;
+      margin: 5px auto 12px;
+      border: 4px solid #f1ba22;
+      border-radius: 50%;
+      background: #ffdf72;
+      font-size: 47px;
+      box-shadow: 0 7px 0 #f0b51d55;
+      animation: feedbackPop .33s ease-out both;
+    }
+    .feedback-popup[data-outcome="retry"] .feedback-face {
+      background: #ffe8b9;
+    }
+    @keyframes feedbackPop {
+      from { transform: scale(.75) rotate(-7deg); opacity: .2; }
+      to { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .feedback-popup h2 {
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-size: clamp(24px, 4.5vw, 32px);
+      line-height: 1.12;
+    }
+    .feedback-popup[data-outcome="retry"] h2 { color: #926000; }
+    .feedback-description {
+      margin: 0 0 12px !important;
+      color: #475357;
+      font-size: 15px;
+      line-height: 1.45 !important;
+    }
+    .feedback-disclaimer {
+      margin: 0 0 17px !important;
+      padding: 9px 12px;
+      background: #fff0d4;
+      border: 1px dashed #e8b774;
+      border-radius: 12px;
+      color: #78532f;
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+    }
+    .feedback-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feedback-buttons button {
+      flex: 1 1 145px;
+      min-height: 46px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .feedback-buttons button:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .feedback-buttons .feedback-primary {
+      border: none;
+      border-bottom: 5px solid var(--red-dark);
+      background: var(--red);
+      color: white;
+    }
+    .feedback-buttons .feedback-secondary {
+      border: 2px solid #d3e2da;
+      border-bottom: 5px solid #9bbbb0;
+      background: #e8f7f2;
+      color: #006b6f;
+    }
+    @media (max-width: 480px) {
+      .feedback-popup { padding: 18px 14px; }
+      .feedback-face { width: 75px; height: 75px; font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .feedback-face { animation: none; }
+      .feedback-buttons button { transition: none; }
+    }
+    .summary-art { font-size: clamp(68px, 12vw, 110px); text-align: center; }
+    .summary-body { text-align: left; }
+    .summary-body .stage-heading { margin-bottom: 14px; }
+    .summary-points { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+    .summary-points li { border-radius: 12px; padding: 10px; background: #eaf7f4; font-size: 13px; }
+    .lesson-stage { margin: 0; }
+    .progress-caption { margin: 3px 0 0; color: #626a70; font-size: 12px; line-height: 1.4; }
+    .practice { margin-top: 14px; }
+    .video-note { font-size: 11px; }
+    @media (max-width: 820px) {
+      .app { gap: 13px; }
+      .video { height: 260px; }
+      .learning-card { padding: 19px; }
+    }
+    @media (max-width: 480px) {
+      .stage-chip { padding: 6px 9px; font-size: 11px; }
+      .video { height: 233px; }
+      .video-controls { flex-wrap: wrap; }
+      .previous, .replay, .next { font-size: 11px; padding: 7px 8px; }
+      .demo-label { order: 4; }
+      .stage-heading { font-size: 23px; }
+      .answer { min-height: 65px; font-size: 31px; }
+      .learning-card { padding: 16px; }
+      .camera-icon { font-size: 53px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <a class="back" href="lessons.html" aria-label="Bumalik sa pagpili ng aralin">◀ BALIK</a>
+        <div class="location"><strong>Alpabeto</strong> · <span id="letterPosition">A–J · Titik 1 sa 10</span></div>
+      </div>
+      <div class="stage-chip" id="stageChip">📖 Pangkat 1 sa 3</div>
+    </header>
+
+    <div class="columns">
+      <section class="visual-column" aria-label="Demonstrasyon at camera para sa FSL">
+        <div class="video" id="demoPanel">
+          <span class="placeholder-badge">Mockup</span>
+          <!-- Neutral cartoon only; NOT an example of any Filipino Sign Language sign. -->
+          <svg class="character-art" viewBox="0 0 440 400" aria-hidden="true" focusable="false">
+            <ellipse cx="220" cy="388" rx="132" ry="12" fill="#8da1bd" opacity=".15" />
+            <rect x="132" y="196" width="176" height="218" rx="68" fill="#7a90c1" />
+            <rect x="159" y="194" width="126" height="40" rx="20" fill="#8096c6" />
+            <path d="M137 225 C100 228 89 277 85 308" fill="none" stroke="#879cce" stroke-width="49" stroke-linecap="round" />
+            <path d="M304 225 C340 229 350 274 354 307" fill="none" stroke="#879cce" stroke-width="49" stroke-linecap="round" />
+            <circle cx="85" cy="310" r="29" fill="#efc6a0" />
+            <circle cx="355" cy="310" r="29" fill="#efc6a0" />
+            <circle cx="220" cy="113" r="94" fill="#a6b4d3" />
+            <circle cx="187" cy="106" r="7" fill="#455879" />
+            <circle cx="253" cy="106" r="7" fill="#455879" />
+            <path d="M198 151 Q220 169 244 148" stroke="#4d6083" stroke-width="7" fill="none" stroke-linecap="round" />
+          </svg>
+          <div class="video-note" id="videoNote">
+            <strong>Demonstration video placeholder.</strong> Ilalagay rito ang validated FSL video para sa titik A.
+          </div>
+        </div>
+        <div class="video camera-panel" id="cameraPanel" hidden>
+          <div class="camera-idle" id="cameraIdle">
+            <span class="camera-icon" aria-hidden="true">📷</span>
+            <p>Pindutin ang <strong>Buksan ang Camera</strong> para makita ang iyong pagsenyas.</p>
+          </div>
+          <video id="cameraPreview" autoplay muted playsinline hidden aria-label="Live camera preview, walang recording"></video>
+          <div class="video-note">Camera preview lamang. Hindi pa nito natutukoy kung tama ang senyas. Walang video na nire-record o sine-save.</div>
+        </div>
+        <div class="video" id="summaryPanel" hidden>
+          <span class="summary-art" aria-hidden="true">🎉</span>
+          <div class="video-note">Natapos ang practice flow sa demo. Hindi pa ito sertipikasyon o aktuwal na FSL assessment.</div>
+        </div>
+        <div class="video-controls">
+          <button type="button" class="replay previous" id="previousButton">‹ Nakaraang titik</button>
+          <button type="button" class="replay" id="replayButton">↻ Ulitin</button>
+          <span class="demo-label" id="demoLabel">ⓘ Wala pang FSL demonstration video</span>
+          <button type="button" class="next" id="nextButton">Susunod na titik ›</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="learning-card" aria-label="Gawain sa Alpabeto">
+        <div id="learnContent" class="lesson-stage">
+          <p class="lesson-subhead" id="learnBlock">Pangkat 1 · A–J</p>
+          <h1 id="letterTitle">A</h1>
+          <p class="subtitle" id="letterSubtitle">Titik A</p>
+          <ol class="instructions">
+            <li><span class="number-box">1</span> Panoorin ang video</li>
+            <li><span class="number-box">2</span> Gayahin ang senyas gamit ang kamay</li>
+            <li><span class="number-box">3</span> Magpatuloy sa susunod na titik</li>
+          </ol>
+          <p class="progress-caption">Pagkatapos ng mga titik sa pangkat, may dalawang gawain: Pagkilala sa Senyas at Pagsenyas.</p>
+          <button type="button" class="practice" id="startActivities" hidden>🎯 Simulan ang mga Gawain</button>
+        </div>
+
+        <div id="recognitionContent" hidden>
+          <span class="section-kicker">👀 Gawain A · Pagkilala sa Senyas</span>
+          <h2 class="stage-heading">Tingnan at Piliin!</h2>
+          <p class="stage-copy" id="recognitionPrompt">Panoorin ang FSL sign. Aling titik ang ipinapakita?</p>
+          <p class="demo-hint" id="recognitionHint">🧩 Demo hint: Lilitaw dito ang titik para masubukan ang tamang/maling sagot habang wala pang FSL video.</p>
+          <div class="answer-grid" id="answerGrid" role="group" aria-label="Piliin ang titik"></div>
+          <p class="response-line" id="recognitionFeedback" aria-live="polite">Pumili ng isang titik sa itaas.</p>
+          <p class="info-note">Mockup lamang: ang pagpili ng tamang titik ay susuriin laban sa demo hint, HINDI laban sa aktuwal na FSL video. Walang totoong assessment score.</p>
+          <button type="button" class="activity-action" id="recognitionContinue" disabled>Susunod na Senyas ›</button>
+        </div>
+
+        <div id="productionContent" hidden>
+          <span class="section-kicker">✋ Gawain B · Pagsenyas</span>
+          <h2 class="stage-heading">Tingnan at Isenyas!</h2>
+          <p class="stage-copy">Ipakita ang FSL sign para sa titik na ito. Walang halimbawang sign na ipapakita habang nagsasanay.</p>
+          <h1 id="productionLetter">B</h1>
+          <div class="activity-actions">
+            <button type="button" class="secondary-action" id="openCamera">📷 Buksan ang Camera</button>
+            <button type="button" class="secondary-action" id="stopCamera" hidden>Itigil ang Camera</button>
+          </div>
+          <p class="info-note">Ang camera ay live preview lang. Walang automatic FSL validation o recording. Sa tunay na assessment, kakailanganin ang kwalipikadong FSL assessor.</p>
+          <div class="feedback-demo-tools" aria-label="Mga halimbawang feedback ng system">
+            <p><strong>🎮 Feedback preview lamang:</strong> Piliin ang isang resulta para makita ang magiging mensahe. Hindi ito base sa camera o AI.</p>
+            <div class="feedback-preview-actions">
+              <button type="button" id="previewRecognized">🌟 Halimbawa: Nakilala ang Senyas!</button>
+              <button type="button" id="previewTryAgain">🔄 Halimbawa: Subukan Muli!</button>
+            </div>
+          </div>
+          <button type="button" class="practice" id="productionDone">✓ Natapos ko na ang pagsubok</button>
+          <p class="response-line" id="productionFeedback" role="status" aria-live="polite"></p>
+          <button type="button" class="activity-action" id="productionContinue" disabled>Susunod na Titik ›</button>
+        </div>
+
+        <div id="summaryContent" class="summary-body" hidden>
+          <span class="section-kicker">⭐ Natapos ang isang pangkat</span>
+          <h2 class="stage-heading" id="summaryHeading">Magaling! Natapos mo ang A–J!</h2>
+          <ul class="summary-points">
+            <li>📖 Nakita ang mga titik sa pangkat na ito.</li>
+            <li>👀 <span id="recognitionCount">0</span> napiling sagot sa recognition mockup</li>
+            <li>✋ <span id="productionCount">0</span> pagsubok na minarkahan ng bata</li>
+          </ul>
+          <p class="info-note">Hindi pa ito score o sukat ng pagkatuto. Kakailanganin ang validated videos at aktuwal na assessment.</p>
+          <button type="button" class="activity-action" id="summaryContinue">Magpatuloy sa K–T ›</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared, centered feedback popup for Sign Recognition and Sign Production. -->
+  <dialog id="feedbackDialog" class="feedback-popup" data-outcome="success"
+    aria-labelledby="feedbackPopupTitle" aria-describedby="feedbackPopupDescription">
+    <div class="feedback-face" id="feedbackPopupFace" aria-hidden="true">🌟</div>
+    <h2 id="feedbackPopupTitle">Ang galing!</h2>
+    <p class="feedback-description" id="feedbackPopupDescription"></p>
+    <p class="feedback-disclaimer" id="feedbackPopupNote"></p>
+    <div class="feedback-buttons">
+      <button type="button" class="feedback-secondary" id="feedbackPopupSecondary">Magsanay muli</button>
+      <button type="button" class="feedback-primary" id="feedbackPopupPrimary">Sige!</button>
+    </div>
+  </dialog>
+
+  <script>
+    'use strict';
+    // UI/mockup only. No validated FSL demonstrations, recognition classification,
+    // production scoring, rewards, or permanent learning-progress data yet.
+    // Sign-recognized and retry feedback below are visual simulations only.
+    const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const GROUPS = [
+      { start: 0, end: 9, label: 'A–J', recognition: [0, 4, 9], production: [1, 5, 8] },
+      { start: 10, end: 19, label: 'K–T', recognition: [10, 14, 19], production: [11, 15, 18] },
+      { start: 20, end: 25, label: 'U–Z', recognition: [20, 22, 25], production: [21, 23, 24] }
+    ];
+    const state = { stage: 'learn', group: 0, letter: 0, task: 0 };
+    const recognitionSelections = new Map();
+    const attemptedProduction = new Set();
+    let mediaStream = null;
+    let popupPrimaryAction = null;
+    let popupSecondaryAction = null;
+
+    const el = (id) => document.getElementById(id);
+    const currentGroup = () => GROUPS[state.group];
+    const taskKey = () => `${state.group}:${state.task}`;
+
+    function setStage(nextStage, taskIndex = 0) {
+      if (el('feedbackDialog').open) el('feedbackDialog').close();
+      if (state.stage === 'production' && nextStage !== 'production') stopCameraPreview();
+      state.stage = nextStage;
+      state.task = taskIndex;
+      render();
+    }
+
+    function showFeedbackPopup(config) {
+      const dialog = el('feedbackDialog');
+      dialog.dataset.outcome = config.outcome;
+      el('feedbackPopupFace').textContent = config.face;
+      el('feedbackPopupTitle').textContent = config.title;
+      el('feedbackPopupDescription').textContent = config.description;
+      el('feedbackPopupNote').textContent = config.note;
+      el('feedbackPopupPrimary').textContent = config.primaryLabel;
+      el('feedbackPopupSecondary').hidden = !config.secondaryLabel;
+      if (config.secondaryLabel) el('feedbackPopupSecondary').textContent = config.secondaryLabel;
+      popupPrimaryAction = config.primaryAction || null;
+      popupSecondaryAction = config.secondaryAction || null;
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else window.alert(config.title + '\n' + config.description);
+    }
+    function closeFeedbackAndAct(action) {
+      const dialog = el('feedbackDialog');
+      if (dialog.open) dialog.close();
+      if (action) action();
+    }
+    el('feedbackPopupPrimary').addEventListener('click', () => closeFeedbackAndAct(popupPrimaryAction));
+    el('feedbackPopupSecondary').addEventListener('click', () => closeFeedbackAndAct(popupSecondaryAction));
+
+    function optionsFor(targetIndex) {
+      // Three letter-only choice cards; the FSL sign video will be inserted later.
+      const g = currentGroup();
+      const indexes = Array.from({length: g.end - g.start + 1}, (_, i) => i + g.start);
+      const others = indexes.filter(i => i !== targetIndex);
+      const a = others[(targetIndex * 3 + 1) % others.length];
+      const b = others.find((i) => i !== a && (i + targetIndex) % 3 === 0)
+        ?? others.find(i => i !== a);
+      // Keep the correct button from always appearing in the middle.
+      const options = [a, targetIndex, b];
+      const rotation = targetIndex % 3;
+      return options.slice(rotation).concat(options.slice(0, rotation)).map(i => LETTERS[i]);
+    }
+
+    function chooseAnswer(letter) {
+      if (state.stage !== 'recognition') return;
+      const expected = LETTERS[currentGroup().recognition[state.task]];
+      const isCorrect = letter === expected;
+      if (isCorrect) {
+        recognitionSelections.set(taskKey(), letter);
+        renderAnswers();
+        showFeedbackPopup({
+          outcome: 'success', face: '🥳',
+          title: 'Ang galing! Tama!',
+          description: `Tama ang napili mong titik ${letter}!`,
+          note: 'Halimbawang feedback lang ito: ang sagot ay galing sa demo hint, hindi sa FSL sign video.',
+          primaryLabel: 'Susunod na Gawain ›', primaryAction: continueRecognition,
+          secondaryLabel: 'Tingnan muli'
+        });
+      } else {
+        recognitionSelections.delete(taskKey());
+        renderAnswers();
+        el('recognitionFeedback').textContent = 'Ayos lang! Subukan muli. Kaya mo iyan!';
+        showFeedbackPopup({
+          outcome: 'retry', face: '💪',
+          title: 'Subukan muli!',
+          description: `Hindi pa tama ang titik ${letter}. Tingnan ang demo hint at piliin ulit.`,
+          note: 'Practice preview lamang; wala pang validated FSL video o totoong recognition score.',
+          primaryLabel: 'Susubukan ko ulit!'
+        });
+      }
+    }
+
+    function renderAnswers() {
+      const idx = currentGroup().recognition[state.task];
+      const chosen = recognitionSelections.get(taskKey());
+      el('answerGrid').replaceChildren(...optionsFor(idx).map(letter => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'answer';
+        btn.textContent = letter;
+        btn.setAttribute('aria-label', `Titik ${letter}`);
+        btn.setAttribute('aria-pressed', String(chosen === letter));
+        btn.addEventListener('click', () => chooseAnswer(letter));
+        return btn;
+      }));
+      el('recognitionHint').textContent = `🧩 Demo hint: Piliin ang titik ${LETTERS[idx]}. Wala pang FSL sign video—pang-subok lang ito ng feedback.`;
+      el('recognitionFeedback').textContent = chosen
+        ? `Tapos na ang demo question para sa titik ${chosen}. (Hindi scored.)`
+        : 'Pumili ng isa sa tatlong titik.';
+      el('recognitionContinue').disabled = !chosen;
+      el('recognitionContinue').textContent = state.task === currentGroup().recognition.length - 1
+        ? 'Punta sa Pagsenyas ›' : 'Susunod na Senyas ›';
+    }
+
+    function render() {
+      const g = currentGroup();
+      const show = (id, visible) => { el(id).hidden = !visible; };
+      const isLearn = state.stage === 'learn';
+      const isRec = state.stage === 'recognition';
+      const isProd = state.stage === 'production';
+      const isSummary = state.stage === 'summary';
+      show('learnContent', isLearn);
+      show('recognitionContent', isRec);
+      show('productionContent', isProd);
+      show('summaryContent', isSummary);
+      show('demoPanel', isLearn || isRec);
+      show('cameraPanel', isProd);
+      show('summaryPanel', isSummary);
+      show('replayButton', isLearn || isRec);
+      show('demoLabel', isLearn || isRec);
+      // On the last letter of each group, show ONLY the red 'Simulan ang mga Gawain' button.
+      show('nextButton', isLearn && state.letter !== g.end);
+      el('stageChip').textContent = isLearn
+        ? `📖 Pangkat ${state.group + 1} sa 3`
+        : isRec ? '👀 Gawain A' : isProd ? '✋ Gawain B' : '⭐ Natapos';
+
+      if (isLearn) {
+        const letter = LETTERS[state.letter];
+        el('letterPosition').textContent = `${g.label} · Titik ${state.letter - g.start + 1} sa ${g.end - g.start + 1}`;
+        el('learnBlock').textContent = `Pangkat ${state.group + 1} · ${g.label}`;
+        el('letterTitle').textContent = letter;
+        el('letterSubtitle').textContent = `Titik ${letter}`;
+        el('videoNote').innerHTML = `<strong>Demonstration video placeholder.</strong> Ang validated FSL demonstration para sa titik ${letter} ay ilalagay dito.`;
+        el('previousButton').textContent = '‹ Nakaraang titik';
+        el('previousButton').disabled = state.letter === 0;
+        const atEnd = state.letter === g.end;
+        el('nextButton').textContent = 'Susunod na titik ›';
+        show('startActivities', atEnd);
+      } else if (isRec) {
+        el('letterPosition').textContent = `${g.label} · Pagkilala ${state.task + 1} sa ${g.recognition.length}`;
+        el('videoNote').innerHTML = `<strong>FSL video placeholder.</strong> Tanong ${state.task + 1} sa ${g.recognition.length}. Ipapakita rito ang validated FSL sign, na walang nakasulat na sagot.`;
+        el('previousButton').textContent = '‹ Nakaraan';
+        el('previousButton').disabled = false;
+        renderAnswers();
+      } else if (isProd) {
+        el('letterPosition').textContent = `${g.label} · Pagsenyas ${state.task + 1} sa ${g.production.length}`;
+        el('previousButton').textContent = '‹ Nakaraan';
+        el('previousButton').disabled = false;
+        el('productionLetter').textContent = LETTERS[g.production[state.task]];
+        const done = attemptedProduction.has(taskKey());
+        el('productionContinue').disabled = !done;
+        el('productionContinue').textContent = state.task === g.production.length - 1
+          ? 'Tingnan ang Natapos ›' : 'Susunod na Titik ›';
+        el('productionFeedback').textContent = done ? 'Naitala ang pagsubok sa mockup (hindi scored).' : '';
+      } else {
+        el('letterPosition').textContent = `${g.label} · Natapos ang mga gawain`;
+        el('previousButton').textContent = '‹ Nakaraan';
+        el('previousButton').disabled = false;
+        el('summaryHeading').textContent = `Natapos ang mga gawain para sa ${g.label}!`;
+        const picked = g.recognition.filter((_, i) => recognitionSelections.has(`${state.group}:${i}`)).length;
+        const tried = g.production.filter((_, i) => attemptedProduction.has(`${state.group}:${i}`)).length;
+        el('recognitionCount').textContent = picked;
+        el('productionCount').textContent = tried;
+        el('summaryContinue').textContent = state.group < GROUPS.length - 1
+          ? `Magpatuloy sa ${GROUPS[state.group + 1].label} ›`
+          : 'Bumalik sa Mga Aralin ›';
+      }
+      el('status').textContent = '';
+    }
+
+    function nextLetter() {
+      if (state.stage !== 'learn') return;
+      const g = currentGroup();
+      if (state.letter < g.end) {
+        state.letter++;
+        render();
+      } else {
+        setStage('recognition');
+      }
+    }
+
+    function previous() {
+      if (state.stage === 'learn') {
+        if (state.letter === 0) return;
+        state.letter--;
+        state.group = GROUPS.findIndex(g => state.letter >= g.start && state.letter <= g.end);
+        render();
+      } else if (state.stage === 'recognition') {
+        if (state.task > 0) { state.task--; render(); }
+        else { state.letter = currentGroup().end; setStage('learn'); }
+      } else if (state.stage === 'production') {
+        if (state.task > 0) { state.task--; render(); }
+        else { setStage('recognition', currentGroup().recognition.length - 1); }
+      } else if (state.stage === 'summary') {
+        setStage('production', currentGroup().production.length - 1);
+      }
+    }
+
+    function continueRecognition() {
+      if (!recognitionSelections.has(taskKey())) return;
+      if (state.task < currentGroup().recognition.length - 1) {
+        state.task++;
+        render();
+      } else setStage('production');
+    }
+
+    function continueProduction() {
+      if (!attemptedProduction.has(taskKey())) return;
+      stopCameraPreview();
+      if (state.task < currentGroup().production.length - 1) {
+        state.task++;
+        render();
+      } else setStage('summary');
+    }
+
+    function continueSummary() {
+      if (state.group === GROUPS.length - 1) {
+        window.location.href = 'lessons.html';
+        return;
+      }
+      state.group++;
+      state.letter = currentGroup().start;
+      setStage('learn');
+    }
+
+    async function openCameraPreview() {
+      if (state.stage !== 'production') return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        el('productionFeedback').textContent = 'Hindi available ang camera. Gumamit ng localhost o HTTPS at payagan ang camera.';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: {facingMode: 'user'}, audio: false });
+        if (state.stage !== 'production') {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        stopCameraPreview();
+        mediaStream = stream;
+        el('cameraPreview').srcObject = stream;
+        el('cameraPreview').hidden = false;
+        el('cameraIdle').hidden = true;
+        el('openCamera').hidden = true;
+        el('stopCamera').hidden = false;
+        el('productionFeedback').textContent = 'Camera preview lang: walang kinukuhang recording.';
+      } catch (error) {
+        el('productionFeedback').textContent = 'Hindi nabuksan ang camera. Tingnan ang browser permission. Maaari pa ring subukan ang sign nang walang camera.';
+      }
+    }
+    function stopCameraPreview() {
+      if (mediaStream) { mediaStream.getTracks().forEach(track => track.stop()); mediaStream = null; }
+      el('cameraPreview').srcObject = null;
+      el('cameraPreview').hidden = true;
+      el('cameraIdle').hidden = false;
+      el('openCamera').hidden = false;
+      el('stopCamera').hidden = true;
+    }
+
+    el('nextButton').addEventListener('click', nextLetter);
+    el('previousButton').addEventListener('click', previous);
+    el('startActivities').addEventListener('click', () => setStage('recognition'));
+    el('replayButton').addEventListener('click', () => {
+      el('status').textContent = 'Placeholder pa lamang ang FSL demonstration. Wala pang video na maaaring ulitin.';
+    });
+    el('recognitionContinue').addEventListener('click', continueRecognition);
+    // Demonstration-only controls: these do NOT inspect the camera or classify FSL signs.
+    function previewProductionFeedback(outcome) {
+      if (state.stage !== 'production') return;
+      const recognized = outcome === 'recognized';
+      showFeedbackPopup(recognized ? {
+        outcome: 'success', face: '🎉',
+        title: 'Tama ang Senyas!',
+        description: 'Ang galing! Maaari kang magpatuloy o magsanay muli.',
+        note: 'Simulated feedback lamang—hindi pa nakikilala o nasusuri ng camera/AI ang senyas.',
+        primaryLabel: 'Sige!',
+        secondaryLabel: 'Magsanay muli'
+      } : {
+        outcome: 'retry', face: '💪',
+        title: 'Subukan muli!',
+        description: 'Ayos lang! Panoorin muli ang demonstrasyon kapag available na ito at subukan ulit.',
+        note: 'Simulated feedback lamang—hindi ito hula o resulta ng camera/AI.',
+        primaryLabel: 'Subukan ulit!'
+      });
+    }
+    el('previewRecognized').addEventListener('click', () => previewProductionFeedback('recognized'));
+    el('previewTryAgain').addEventListener('click', () => previewProductionFeedback('retry'));
+
+    el('productionDone').addEventListener('click', () => {
+      attemptedProduction.add(taskKey());
+      el('productionContinue').disabled = false;
+      el('productionFeedback').textContent = 'Naitala ang pagsubok sa mockup. Wala pang automatic sign checking.';
+    });
+    el('productionContinue').addEventListener('click', continueProduction);
+    el('summaryContinue').addEventListener('click', continueSummary);
+    el('openCamera').addEventListener('click', openCameraPreview);
+    el('stopCamera').addEventListener('click', stopCameraPreview);
+    window.addEventListener('pagehide', stopCameraPreview);
+    document.addEventListener('keydown', (event) => {
+      if (event.target.closest('button, a, input, textarea')) return;
+      if (event.key === 'ArrowLeft') previous();
+      if (event.key === 'ArrowRight' && state.stage === 'learn') nextLetter();
+    });
+    render();
+  </script>
+
+</body>
+</html>
