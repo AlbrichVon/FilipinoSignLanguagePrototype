@@ -149,6 +149,41 @@
     }
     button { font-family: inherit; cursor: url("assets/images/cursor.png") 0 0, pointer; }
     .main-button:disabled, .leaderboard-button:disabled { opacity: 1; cursor: default; }
+    /* Subtle hover for Start Learning only. */
+    .main-button { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+    .main-button:hover { transform: translateY(-2px); filter: brightness(1.045); box-shadow: 0 9px 17px #00494f66; }
+    .main-button:active { transform: translateY(1px); filter: brightness(.99); }
+    .main-button:focus-visible, .leaderboard-button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+    /* On-page leaderboard placeholder, no navigation or backend needed. */
+    .leaderboard-button { cursor: pointer; }
+    .leaderboard-dialog {
+      width: min(390px, calc(100% - 30px));
+      max-width: 100%;
+      border: 4px solid #fff6cd;
+      border-radius: 24px;
+      padding: 26px;
+      background: #ffdf72;
+      color: #563414;
+      text-align: center;
+      box-shadow: 0 15px 35px #0005;
+      font-family: inherit;
+    }
+    .leaderboard-dialog::backdrop { background: rgba(12, 22, 26, 0.65); }
+    .leaderboard-dialog h2 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 29px); }
+    .leaderboard-dialog p { margin: 0 0 22px; line-height: 1.5; font-size: 16px; }
+    .leaderboard-dialog button {
+      padding: 11px 32px;
+      border: none;
+      border-bottom: 5px solid var(--red-dark);
+      border-radius: 14px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    @media (prefers-reduced-motion: reduce) { .main-button { transition: none; } }
+
     .secondary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
     .secondary-card {
       min-height: 150px;
@@ -298,11 +333,17 @@
         </section>
         <section class="secondary-card leaderboard">
           <div class="card-icon" aria-hidden="true">🏆</div>
-          <div><h3>Leaderboard</h3><p>See the learning scores.</p><button class="leaderboard-button" type="button" disabled title="The leaderboard page will be added separately">VIEW LEADERBOARD</button></div>
+          <div><h3>Leaderboard</h3><p>See the learning scores.</p><button class="leaderboard-button" id="viewLeaderboard" type="button" aria-haspopup="dialog" aria-controls="leaderboardDialog">VIEW LEADERBOARD</button></div>
         </section>
       </div>
     </div>
   </main>
+
+  <dialog id="leaderboardDialog" class="leaderboard-dialog" aria-labelledby="leaderboardDialogTitle">
+    <h2 id="leaderboardDialogTitle">🏆 Leaderboard</h2>
+    <p>Coming soon! Keep learning and collecting stars.</p>
+    <form method="dialog"><button type="submit">OK</button></form>
+  </dialog>
 
     <a class="btn btn-back" href="index.html">◀ BALIK </a>
   
@@ -395,6 +436,20 @@
       window.addEventListener('focus', updateLearnerProfile);
       window.addEventListener('storage', function (event) {
         if (event.key === 'senyas_profile') updateLearnerProfile();
+      });
+
+      // Open the leaderboard preview without leaving dashboard.html.
+      var viewLeaderboard = document.getElementById('viewLeaderboard');
+      var leaderboardDialog = document.getElementById('leaderboardDialog');
+      viewLeaderboard.addEventListener('click', function () {
+        if (typeof leaderboardDialog.showModal === 'function') {
+          leaderboardDialog.showModal();
+        } else {
+          window.alert('Leaderboard is coming soon!');
+        }
+      });
+      leaderboardDialog.addEventListener('click', function (event) {
+        if (event.target === leaderboardDialog) leaderboardDialog.close();
       });
 
       // Reserved format for future lesson pages:
