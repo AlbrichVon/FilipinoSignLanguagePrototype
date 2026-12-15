@@ -271,7 +271,7 @@
     <div class="shell">
       <header class="welcome">
         <a href="profile.html" class="profile-link" aria-label="I-edit ang iyong Profile">
-        <div class="avatar" id="learnerAvatar" aria-hidden="true">🌟</div></a>
+        <div class="avatar" id="learnerAvatar" aria-hidden="true"></div></a>
         <div class="welcome-copy">
           <a href="profile.html" class="profile-link" aria-label="I-edit ang iyong Profile"><h1>Kumusta, <span id="learnerName">Learner</span>!</h1></a>
         </div>
@@ -315,17 +315,34 @@
         try { return JSON.parse(localStorage.getItem(key) || 'null'); }
         catch (_) { return null; }
       }
-      // Read the nickname and selected character saved by profile.html.
-      // This updates ONLY the displayed profile; no CSS or layout changes.
-      var avatars = { dog: '🐶', cat: '🐱', bunny: '🐰', bird: '🐦', owl: '🦉', frog: '🐸' };
+      // Read the nickname and the exact PNG selected in profile.html.
+      // The profile page saves avatarSrc in senyas_profile; no emoji replacements.
       function updateLearnerProfile() {
         var profile = readJson('senyas_profile') || {};
         var nickname = typeof profile.nickname === 'string'
           ? profile.nickname.trim().slice(0, 20) : '';
-        var buddy = typeof profile.buddy === 'string'
-          ? profile.buddy.trim().toLowerCase() : '';
+        var avatarSrc = typeof profile.avatarSrc === 'string'
+          ? profile.avatarSrc.trim() : '';
+
         document.getElementById('learnerName').textContent = nickname || 'Learner';
-        document.getElementById('learnerAvatar').textContent = avatars[buddy] || '🌟';
+
+        var avatarContainer = document.getElementById('learnerAvatar');
+        avatarContainer.replaceChildren(); // Remove any old/hardcoded character.
+
+        if (avatarSrc) {
+          var selectedAvatar = document.createElement('img');
+          selectedAvatar.alt = '';
+          selectedAvatar.src = avatarSrc;
+          selectedAvatar.style.width = '100%';
+          selectedAvatar.style.height = '100%';
+          selectedAvatar.style.objectFit = 'cover';
+          selectedAvatar.style.borderRadius = '50%';
+          selectedAvatar.onerror = function () {
+            // Avoid replacing a missing PNG with an unrelated emoji.
+            avatarContainer.replaceChildren();
+          };
+          avatarContainer.appendChild(selectedAvatar);
+        }
       }
       updateLearnerProfile();
       window.addEventListener('pageshow', updateLearnerProfile);
