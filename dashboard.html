@@ -321,8 +321,8 @@
         var profile = readJson('senyas_profile') || {};
         var nickname = typeof profile.nickname === 'string'
           ? profile.nickname.trim().slice(0, 20) : '';
-        var avatarSrc = typeof profile.avatarSrc === 'string'
-          ? profile.avatarSrc.trim() : '';
+        var avatarSrc = typeof profile.avatar === 'string'
+          ? profile.avatar.trim() : '';
 
         document.getElementById('learnerName').textContent = nickname || 'Learner';
 
