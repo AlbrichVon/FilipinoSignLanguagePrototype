@@ -330,18 +330,64 @@
         avatarContainer.replaceChildren(); // Remove any old/hardcoded character.
 
         if (avatarSrc) {
-          var selectedAvatar = document.createElement('img');
-          selectedAvatar.alt = '';
-          selectedAvatar.src = avatarSrc;
-          selectedAvatar.style.width = '100%';
-          selectedAvatar.style.height = '100%';
-          selectedAvatar.style.objectFit = 'cover';
-          selectedAvatar.style.borderRadius = '50%';
-          selectedAvatar.onerror = function () {
-            // Avoid replacing a missing PNG with an unrelated emoji.
-            avatarContainer.replaceChildren();
+          // Avatar PNG files contain transparent padding. Crop that padding
+          // before drawing, just like profile.html does for the selection cards.
+          avatarContainer.dataset.avatar = avatarSrc;
+          var image = new Image();
+          image.onload = function () {
+            // Ignore a stale image if the user has switched characters.
+            if (avatarContainer.dataset.avatar !== avatarSrc) return;
+
+            var sourceCanvas = document.createElement('canvas');
+            sourceCanvas.width = image.naturalWidth;
+            sourceCanvas.height = image.naturalHeight;
+            var sourceCtx = sourceCanvas.getContext('2d');
+            sourceCtx.drawImage(image, 0, 0);
+
+            var pixels = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
+            var minX = pixels.width, minY = pixels.height;
+            var maxX = -1, maxY = -1;
+            for (var y = 0; y < pixels.height; y++) {
+              for (var x = 0; x < pixels.width; x++) {
+                var alpha = pixels.data[(y * pixels.width + x) * 4 + 3];
+                if (alpha > 10) {
+                  minX = Math.min(minX, x);
+                  minY = Math.min(minY, y);
+                  maxX = Math.max(maxX, x);
+                  maxY = Math.max(maxY, y);
+                }
+              }
+            }
+            if (maxX < 0) return; // No visible pixels in the image.
+
+            var croppedW = maxX - minX + 1;
+            var croppedH = maxY - minY + 1;
+            var canvas = document.createElement('canvas');
+            canvas.width = 160;
+            canvas.height = 160;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.display = 'block';
+            canvas.style.borderRadius = '50%';
+
+            var ctx = canvas.getContext('2d');
+            var targetSize = 160 * 0.86; // Fill the circle like the profile preview.
+            var scale = Math.min(targetSize / croppedW, targetSize / croppedH);
+            var drawW = croppedW * scale;
+            var drawH = croppedH * scale;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(image, minX, minY, croppedW, croppedH,
+              (160 - drawW) / 2, (160 - drawH) / 2, drawW, drawH);
+            avatarContainer.replaceChildren(canvas);
           };
-          avatarContainer.appendChild(selectedAvatar);
+          image.onerror = function () {
+            // Preserve the empty circle rather than replacing with an emoji.
+            if (avatarContainer.dataset.avatar === avatarSrc) {
+              avatarContainer.replaceChildren();
+            }
+          };
+          image.src = avatarSrc;
         }
       }
       updateLearnerProfile();
