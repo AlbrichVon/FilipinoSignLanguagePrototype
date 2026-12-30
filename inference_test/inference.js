@@ -1,42 +1,124 @@
 
 import * as ort from 'onnxruntime-web';
 
+import {
+    FilesetResolver,
+    HandLandmarker,
+    DrawingUtils
+} from "@mediapipe/tasks-vision";
+
+// Drawing variables
+const canvas = document.getElementById("skeletonCanvas");
+const ctx = canvas.getContext("2d");
+
+let drawingUtils;
+
 // Classification labels
-const classes = [
-    "A",
-    "B",
-    "C"
-];
+const classes = ["A", "B", "C"];
 
 // DOM elements
-const imageInput = document.getElementById("imageInput");
-const preview = document.getElementById("preview");
-const predictButton = document.getElementById("predictButton");
+const camera = document.getElementById("camera");
+const startButton = document.getElementById("startButton");
+const stopButton = document.getElementById("stopButton");
 const result = document.getElementById("result");
+const progress = document.getElementById("progress");
 
+// Model instances
 let session = null;
+let handLandmarker = null;
+let cameraStream = null;
 
-// Load model
+// Verification settings
+const REQUIRED_GESTURE = "A";
+const REQUIRED_DURATION = 5000;
+const SAMPLE_INTERVAL = 1000;
+
+// Verification state
+let startTime = null;
+let previousWrist = null;
+let timerActive = false;
+let completed = false;
+
+
+// ----------------------------------
+// Load ONNX CNN
+// ----------------------------------
+
 async function loadModel() {
+
     session = await ort.InferenceSession.create(
-        "FSL.onnx"
+        "/models/FSL.onnx"
     );
 
-    console.log("Model loaded!");
+    console.log("CNN loaded!");
     console.log("Inputs:", session.inputNames);
     console.log("Outputs:", session.outputNames);
 }
 
-// Load selected image
-imageInput.addEventListener("change", () => {
-    const file = imageInput.files[0];
+// ----------------------------------
+// Drawing Function
+// ----------------------------------
 
-    if (file) {
-        preview.src = URL.createObjectURL(file);
+function drawHandSkeleton(landmarks) {
+
+    canvas.width = camera.videoWidth;
+    canvas.height = camera.videoHeight;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (!landmarks) {
+        return;
     }
-});
 
-// Convert image into ONNX tensor
+    drawingUtils.drawConnectors(
+        landmarks,
+        HandLandmarker.HAND_CONNECTIONS,
+        {
+            color: "#00FF00",
+            lineWidth: 4
+        }
+    );
+
+    drawingUtils.drawLandmarks(
+        landmarks,
+        {
+            color: "#FF0000",
+            lineWidth: 2,
+            radius: 5
+        }
+    );
+}
+
+// ----------------------------------
+// Load MediaPipe
+// ----------------------------------
+
+async function loadHandLandmarker() {
+
+    const vision = await FilesetResolver.forVisionTasks(
+        "/wasm"
+    );
+
+    handLandmarker = await HandLandmarker.createFromOptions(
+        vision,
+        {
+            baseOptions: {
+                modelAssetPath: "/models/hand_landmarker.task"
+            },
+
+            runningMode: "VIDEO",
+            numHands: 1
+        }
+    );
+
+    drawingUtils = new DrawingUtils(ctx);
+}
+
+
+// ----------------------------------
+// Preprocess camera frame
+// ----------------------------------
+
 function preprocessImage(image) {
 
     const canvas = document.createElement("canvas");
@@ -61,7 +143,6 @@ function preprocessImage(image) {
         const g = imageData[i * 4 + 1];
         const b = imageData[i * 4 + 2];
 
-        // Convert NHWC RGBA to NCHW RGB
         tensorData[i] = r / 255.0;
         tensorData[i + 300 * 300] = g / 255.0;
         tensorData[i + 2 * 300 * 300] = b / 255.0;
@@ -74,52 +155,318 @@ function preprocessImage(image) {
     );
 }
 
-// Run inference
-async function predict() {
 
-    if (!session) {
-        result.textContent = "Model not loaded!";
-        return;
-    }
+// ----------------------------------
+// CNN inference
+// ----------------------------------
 
-    if (!preview.complete || !preview.naturalWidth) {
-        result.textContent = "Please select an image first.";
-        return;
-    }
+async function predict(image) {
 
-    // Preprocessing
-    const inputTensor = preprocessImage(preview);
+    const inputTensor = preprocessImage(image);
 
-    // Model input
     const feeds = {
         [session.inputNames[0]]: inputTensor
     };
 
-    // Inference
     const outputs = await session.run(feeds);
 
-    // Get logits
     const logits = outputs[session.outputNames[0]].data;
 
-    // Find highest-scoring class
     let maxIndex = 0;
 
     for (let i = 1; i < logits.length; i++) {
+
         if (logits[i] > logits[maxIndex]) {
             maxIndex = i;
         }
     }
 
-    result.textContent = `Prediction: ${classes[maxIndex]}`;
-
-    console.log("Logits:", logits);
+    return classes[maxIndex];
 }
 
-// Button event
-predictButton.addEventListener("click", predict);
 
-// Initialize
-loadModel().catch(error => {
-    console.error("Model loading failed:", error);
-    result.textContent = "Failed to load model.";
-});
+// ----------------------------------
+// Check hand detection and stability
+// ----------------------------------
+
+function checkHand() {
+
+    const detection = handLandmarker.detectForVideo(
+        camera,
+        performance.now()
+    );
+
+    const landmarks = detection.landmarks[0];
+
+    if (landmarks) {
+        drawHandSkeleton(landmarks);
+    } else {
+        drawHandSkeleton(null);
+    }
+
+    if (!detection.landmarks || detection.landmarks.length === 0) {
+
+        previousWrist = null;
+
+        return {
+            detected: false,
+            stable: false
+        };
+    }
+
+    // Landmark 0 is the wrist.
+    const wrist = detection.landmarks[0][0];
+
+    let stable = false;
+
+    if (previousWrist !== null) {
+
+        const dx = wrist.x - previousWrist.x;
+        const dy = wrist.y - previousWrist.y;
+
+        const distance = Math.sqrt(
+            dx * dx + dy * dy
+        );
+
+        // Maximum allowed wrist movement between samples.
+        stable = distance <= 0.04;
+    }
+
+    previousWrist = {
+        x: wrist.x,
+        y: wrist.y
+    };
+
+    return {
+        detected: true,
+        stable: stable
+    };
+}
+
+
+// ----------------------------------
+// Verify gesture and duration
+// ----------------------------------
+
+function verifyGesture(
+    detectedGesture,
+    handStatus
+) {
+
+    if (completed) {
+        return;
+    }
+
+    const validFrame =
+        detectedGesture === REQUIRED_GESTURE &&
+        handStatus.detected &&
+        handStatus.stable;
+
+    if (!validFrame) {
+
+        startTime = null;
+
+        progress.textContent = "Progress: 0/5 seconds";
+
+        if (!handStatus.detected) {
+            result.textContent = "No hand detected.";
+        }
+        else if (!handStatus.stable) {
+            result.textContent = "Keep your hand steady.";
+        }
+        else {
+            result.textContent =
+                `Incorrect gesture: ${detectedGesture}`;
+        }
+
+        return;
+    }
+
+    // Start timer on first valid sample.
+    if (startTime === null) {
+        startTime = Date.now();
+    }
+
+    const elapsed = Date.now() - startTime;
+
+    const seconds = Math.min(
+        elapsed / 1000,
+        REQUIRED_DURATION / 1000
+    );
+
+    progress.textContent =
+        `Progress: ${seconds.toFixed(1)}/5 seconds`;
+
+    result.textContent =
+        `Correct gesture! Hold it steady.`;
+
+    if (elapsed >= REQUIRED_DURATION) {
+
+        completed = true;
+
+        result.textContent =
+            "Gesture successfully confirmed!";
+
+        progress.textContent = "Completed!";
+    }
+}
+
+
+// ----------------------------------
+// Camera processing loop
+// ----------------------------------
+
+let processing = false;
+
+async function processFrame() {
+
+    if (!processing) {
+        return;
+    }
+
+    try {
+
+        // Check hand position using MediaPipe.
+        const handStatus = checkHand();
+
+        // Classify frame using your existing CNN.
+        const detectedGesture = await predict(camera);
+
+        console.log({
+            gesture: detectedGesture,
+            handDetected: handStatus.detected,
+            handStable: handStatus.stable
+        });
+
+        verifyGesture(
+            detectedGesture,
+            handStatus
+        );
+
+    } catch (error) {
+
+        console.error("Processing error:", error);
+
+        result.textContent = "Frame processing failed.";
+    }
+
+    if (processing) {
+
+        setTimeout(
+            processFrame,
+            SAMPLE_INTERVAL
+        );
+    }
+}
+
+
+// ----------------------------------
+// Start camera
+// ----------------------------------
+
+async function startCamera() {
+
+    if (!session || !handLandmarker) {
+
+        result.textContent = "Models are still loading.";
+        return;
+    }
+
+    try {
+
+        cameraStream =
+            await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
+
+        camera.srcObject = cameraStream;
+
+        await camera.play();
+
+        startTime = null;
+        previousWrist = null;
+        completed = false;
+
+        processing = true;
+
+        result.textContent = "Camera started.";
+
+        processFrame();
+
+    } catch (error) {
+
+        console.error("Camera error:", error);
+
+        result.textContent = "Unable to access camera.";
+    }
+}
+
+
+// ----------------------------------
+// Stop camera
+// ----------------------------------
+
+function stopCamera() {
+
+    processing = false;
+
+    if (cameraStream) {
+
+        cameraStream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        cameraStream = null;
+    }
+
+    camera.srcObject = null;
+
+    startTime = null;
+    previousWrist = null;
+    completed = false;
+
+    progress.textContent = "Progress: 0/5 seconds";
+    result.textContent = "Camera stopped.";
+}
+
+
+// ----------------------------------
+// Event listeners
+// ----------------------------------
+
+startButton.addEventListener(
+    "click",
+    startCamera
+);
+
+stopButton.addEventListener(
+    "click",
+    stopCamera
+);
+
+
+// ----------------------------------
+// Initialize models
+// ----------------------------------
+
+async function initialize() {
+
+    try {
+
+        await Promise.all([
+            loadModel(),
+            loadHandLandmarker()
+        ]);
+
+        result.textContent = "Models ready. Start camera.";
+
+    } catch (error) {
+
+        console.error("Initialization failed:", error);
+
+        result.textContent = "Failed to load models.";
+    }
+}
+
+initialize();

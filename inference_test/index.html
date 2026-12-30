@@ -1,26 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SENYAS</title>
+
+    <style>
+        .camera-container {
+            position: relative;
+            width: 640px;
+            max-width: 100%;
+        }
+
+        video, canvas {
+            width: 100%;
+            height: auto;
+        }
+
+        video {
+            display: block;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
 </head>
+
 <body>
 
     <h1>SENYAS</h1>
 
-    <input type="file" id="imageInput" accept="image/*">
-
-    <br><br>
-
-    <img id="preview" width="300" alt="Image preview">
+    <div class="camera-container">
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="skeletonCanvas"></canvas>
+    </div>
 
     <br>
 
-    <button id="predictButton">Predict</button>
+    <button id="startButton">Start Camera</button>
+    <button id="stopButton">Stop Camera</button>
 
     <h2 id="result">Prediction: Waiting...</h2>
+
+    <p id="progress">Progress: 0/5 seconds</p>
 
     <script type="module" src="inference.js"></script>
 
