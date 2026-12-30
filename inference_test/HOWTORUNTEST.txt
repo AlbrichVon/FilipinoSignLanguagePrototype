@@ -1,0 +1,5 @@
+1. Go to the inference_test directory
+2. In the terminal (STRICTLY COMMAND PROMPT ONLY), type npm run dev
+3. Follow the local hosted link
+4. Insert an image into the file element
+5. Run detect
