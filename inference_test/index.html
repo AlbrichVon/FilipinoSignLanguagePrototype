@@ -43,10 +43,26 @@
 
     <button id="startButton">Start Camera</button>
     <button id="stopButton">Stop Camera</button>
+    
+    <br>
+    <label for="selectedGesture">Choose a gesture</label>
+    <select id="selectedGesture">
+        <option value="A">Gesture for A</option>
+        <option value="B">Gesture for B</option>
+        <option value="C">Gesture for C</option>
+    </select>
+
+    <h2 id="selectedGestureDisplay">Selected Gesture: </h2>
 
     <h2 id="result">Prediction: Waiting...</h2>
 
+    <h2 id="predictedClass">Classification: </h2>
+
     <p id="progress">Progress: 0/5 seconds</p>
+
+    <p id="classification">Classification: ___</p>
+
+    <p id="confidenceScore">Average Accuracy: ___</p>
 
     <script type="module" src="inference.js"></script>
 

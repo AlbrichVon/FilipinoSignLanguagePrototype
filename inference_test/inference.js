@@ -1,4 +1,3 @@
-
 import * as ort from 'onnxruntime-web';
 
 import {
@@ -22,14 +21,27 @@ const startButton = document.getElementById("startButton");
 const stopButton = document.getElementById("stopButton");
 const result = document.getElementById("result");
 const progress = document.getElementById("progress");
+const classification = document.getElementById("classification");
+const confidenceScore = document.getElementById("confidenceScore");
+const selectedGesture = document.getElementById("selectedGesture");
+const selectedGestureDisplay = document.getElementById("selectedGestureDisplay");
+const predictedClass = document.getElementById("predictedClass");
 
 // Model instances
 let session = null;
 let handLandmarker = null;
 let cameraStream = null;
 
+// Gesture selection
+let REQUIRED_GESTURE = selectedGesture.value;
+selectedGestureDisplay.textContent = `Selected Gesture: ${REQUIRED_GESTURE}`;
+
+selectedGesture.addEventListener("change", () => {
+    REQUIRED_GESTURE = selectedGesture.value;
+    selectedGestureDisplay.textContent = `Selected Gesture: ${REQUIRED_GESTURE}`;
+})
+
 // Verification settings
-const REQUIRED_GESTURE = "A";
 const REQUIRED_DURATION = 5000;
 const SAMPLE_INTERVAL = 1000;
 
@@ -155,6 +167,31 @@ function preprocessImage(image) {
     );
 }
 
+// ----------------------------------
+// Soft Max
+// ----------------------------------
+
+function softmax(logits, selectedIndex = null) {
+    const max = Math.max(...logits);
+
+    const expValues = logits.map(
+        value => Math.exp(value - max)
+    );
+
+    const sum = expValues.reduce(
+        (a, b) => a + b, 0
+    );
+
+    const probabilities = expValues.map(
+        value => value / sum
+    );
+
+    if (selectedIndex !== null) {
+        return probabilities[selectedIndex];
+    }
+
+    return probabilities;
+}
 
 // ----------------------------------
 // CNN inference
@@ -169,8 +206,11 @@ async function predict(image) {
     };
 
     const outputs = await session.run(feeds);
+    const outputTensor = outputs[session.outputNames[0]];
 
-    const logits = outputs[session.outputNames[0]].data;
+    const logits = outputTensor.data;
+
+    const score = softmax(logits, classes.indexOf(selectedGesture));
 
     let maxIndex = 0;
 
@@ -253,6 +293,9 @@ function verifyGesture(
     handStatus
 ) {
 
+    predictedClass.textContent = 
+        `Classification: ${detectedGesture}`;
+
     if (completed) {
         return;
     }
@@ -273,10 +316,6 @@ function verifyGesture(
         }
         else if (!handStatus.stable) {
             result.textContent = "Keep your hand steady.";
-        }
-        else {
-            result.textContent =
-                `Incorrect gesture: ${detectedGesture}`;
         }
 
         return;
