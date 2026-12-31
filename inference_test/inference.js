@@ -21,11 +21,22 @@ const startButton = document.getElementById("startButton");
 const stopButton = document.getElementById("stopButton");
 const result = document.getElementById("result");
 const progress = document.getElementById("progress");
-const classification = document.getElementById("classification");
 const confidenceScore = document.getElementById("confidenceScore");
 const selectedGesture = document.getElementById("selectedGesture");
 const selectedGestureDisplay = document.getElementById("selectedGestureDisplay");
 const predictedClass = document.getElementById("predictedClass");
+
+// Reset Button
+const resetButton = document.getElementById("resetButton");
+resetButton.addEventListener("click", () => {
+    startTime = null;
+    previousWrist = null;
+    completed = false;
+    resetButton.disabled = true;
+    sessionConfidenceScoreLetPush = true;
+    sessionConfidenceScore = [];
+    confidenceScore.textContent = `Average Accuracy: ___`;
+})
 
 // Model instances
 let session = null;
@@ -51,6 +62,9 @@ let previousWrist = null;
 let timerActive = false;
 let completed = false;
 
+// Average Confidence Score
+let sessionConfidenceScoreLetPush = true;
+let sessionConfidenceScore = [];
 
 // ----------------------------------
 // Load ONNX CNN
@@ -210,8 +224,12 @@ async function predict(image) {
 
     const logits = outputTensor.data;
 
-    const score = softmax(logits, classes.indexOf(selectedGesture));
-
+    let score = softmax(logits, classes.indexOf(REQUIRED_GESTURE));
+    
+    if (sessionConfidenceScoreLetPush) {
+        sessionConfidenceScore.push(score)
+    }
+    
     let maxIndex = 0;
 
     for (let i = 1; i < logits.length; i++) {
@@ -297,6 +315,17 @@ function verifyGesture(
         `Classification: ${detectedGesture}`;
 
     if (completed) {
+        resetButton.disabled = false;
+
+        sessionConfidenceScoreLetPush = false;
+        let sessionConfidenceScoreSum = sessionConfidenceScore.reduce((a, b) => a + b, 0);
+        let sessionConfidenceScoreLength = sessionConfidenceScore.length;
+        
+
+        confidenceScore.textContent = `Average Accuracy: ${
+            (sessionConfidenceScoreSum/sessionConfidenceScoreLength * 100).toFixed(2)
+        }%`;
+
         return;
     }
 
@@ -308,6 +337,9 @@ function verifyGesture(
     if (!validFrame) {
 
         startTime = null;
+
+        sessionConfidenceScore = []
+        confidenceScore.textContent = `Average Accuracy: ___`;
 
         progress.textContent = "Progress: 0/5 seconds";
 
@@ -440,7 +472,6 @@ async function startCamera() {
         result.textContent = "Unable to access camera.";
     }
 }
-
 
 // ----------------------------------
 // Stop camera
